@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jean-Claude Aimé Manakel HOUESSOU | Portfolio de l'Ingénieur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc7fb',
+                            400: '#38aaf7',
+                            500: '#0078d4', // Azure main
+                            600: '#0062b3',
+                            700: '#004e90',
+                            800: '#034378',
+                            900: '#093863',
+                        },
+                        darkBg: '#090d16',
+                        darkCard: '#111827',
+                        accentPurp: '#7c3aed',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0078d4;
+        }
+        
+        /* Print styles for CV Generation */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-layout {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-darkBg/80 backdrop-blur-md border-b border-gray-800 no-print">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 text-xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accentPurp">
+                <span class="p-1.5 bg-brand-500/10 border border-brand-500/20 rounded-lg text-brand-400">JCM</span>
+                HOUESSOU
+            </a>
+            
+            <!-- Desktop Links -->
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#about" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">À Propos</a>
+                <a href="#skills" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">Compétences</a>
+                <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">Projets</a>
+                <a href="#experience" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">Expériences</a>
+                <a href="#contact" class="px-4 py-2 text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white rounded-xl transition-all shadow-lg shadow-brand-500/25 flex items-center gap-2">
+                    <i data-lucide="mail" class="w-4 h-4"></i> Contact
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-toggle" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-darkBg border-b border-gray-800 px-6 py-4 space-y-4 transition-all">
+            <a href="#about" class="block text-gray-300 hover:text-brand-400 py-2">À Propos</a>
+            <a href="#skills" class="block text-gray-300 hover:text-brand-400 py-2">Compétences</a>
+            <a href="#projects" class="block text-gray-300 hover:text-brand-400 py-2">Projets</a>
+            <a href="#experience" class="block text-gray-300 hover:text-brand-400 py-2">Expériences</a>
+            <a href="#contact" class="block w-full text-center px-4 py-2.5 bg-brand-500 text-white rounded-xl font-semibold">Me contacter</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center justify-center pt-24 px-6 relative overflow-hidden no-print">
+        <!-- Grid Background & Blobs -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f29370a_1px,transparent_1px),linear-gradient(to_bottom,#1f29370a_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-accentPurp/10 rounded-full filter blur-[120px] pointer-events-none"></div>
+
+        <div class="container mx-auto text-center relative z-10 max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-brand-400 bg-brand-500/10 rounded-full border border-brand-500/20 mb-8 animate-pulse">
+                <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
+                Ingénieur disponible pour projets innovants
+            </div>
+            
+            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight leading-none">
+                Concevoir l'avenir <br class="hidden md:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-brand-500 to-accentPurp">
+                    Logiciel & Cloud
+                </span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-gray-400 mt-8 max-w-2xl mx-auto font-light leading-relaxed">
+                Moi c'est <strong class="text-gray-100 font-semibold">Jean-Claude Aimé Manakel HOUESSOU</strong>. Ingénieur en systèmes informatiques et logiciels, passionné par le développement web (Laravel, Angular), les réseaux, et l'automatisation intelligente (Azure, Power Automate).
+            </p>
+
+            <div class="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#projects" class="w-full sm:w-auto px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-xl transition-all shadow-xl shadow-brand-500/30 flex justify-center items-center gap-2">
+                    Découvrir mes réalisations <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                </a>
+                <!-- Modification ici pour télécharger directement le fichier PDF présent sur le dépôt GitHub -->
+                <a href="CV_Jean_Claude_Aimé_Manakel_HOUESSOU.pdf" download="CV_Jean_Claude_Aimé_Manakel_HOUESSOU.pdf" class="w-full sm:w-auto px-8 py-4 bg-darkCard hover:bg-gray-800 text-gray-300 font-semibold rounded-xl border border-gray-800 transition-all flex justify-center items-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i> Télécharger mon CV (PDF)
+                </a>
+            </div>
+
+            <!-- Quick stats bar -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-10 border-t border-gray-800/60 text-left">
+                <div>
+                    <span class="text-3xl font-extrabold text-white">12+</span>
+                    <p class="text-sm text-gray-400 mt-1">Projets d'ingénierie livrés</p>
+                </div>
+                <div>
+                    <span class="text-3xl font-extrabold text-brand-400">4+</span>
+                    <p class="text-sm text-gray-400 mt-1">Langages de prédilection</p>
+                </div>
+                <div>
+                    <span class="text-3xl font-extrabold text-accentPurp">Microsoft</span>
+                    <p class="text-sm text-gray-400 mt-1">Power Automate & Azure</p>
+                </div>
+                <div>
+                    <span class="text-3xl font-extrabold text-emerald-400">Kaspersky</span>
+                    <p class="text-sm text-gray-400 mt-1">Certifié Security solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 border-t border-gray-900 bg-darkCard/20 no-print">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                <!-- Visual badge/profile concept -->
+                <div class="lg:col-span-5 relative flex justify-center">
+                    <div class="relative w-80 h-80 bg-gradient-to-tr from-brand-500 to-accentPurp rounded-3xl p-1 shadow-2xl shadow-brand-500/10">
+                        <div class="w-full h-full bg-darkBg rounded-[22px] p-6 flex flex-col justify-between">
+                            <div class="flex justify-between items-start">
+                                <i data-lucide="shield" class="w-10 h-10 text-emerald-400"></i>
+                                <span class="px-2 py-1 text-[10px] uppercase font-bold tracking-wider text-emerald-400 bg-emerald-500/10 rounded border border-emerald-500/20">Kaspersky Certified</span>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-white">J.C. Manakel</h3>
+                                <p class="text-sm text-brand-400 font-semibold mt-1">DEV</p>
+                                <p class="text-xs text-gray-500 mt-3">Spécialiste Béninois en infrastructures & applications interconnectées.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest">Mon Parcours</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Allier rigueur académique et projets de terrain</h2>
+                    <p class="text-gray-400 mt-6 leading-relaxed">
+                        Diplômé d'un **Baccalauréat/Licence en Systèmes Informatiques et Logiciels** à l'<em>École Supérieure d'Enseignement Professionnel le Berger</em> au Bénin, j'ai axé mes compétences sur le développement agile, l'administration de bases de données, et l'intégration continue.
+                    </p>
+                    <p class="text-gray-400 mt-4 leading-relaxed">
+                        Mon stage chez <strong>M.A. CONSULTING</strong> et mes collaborations d'infrastructure, notamment le déploiement matériel au <strong>Port Autonome de Cotonou</strong>, me permettent de proposer des architectures robustes, du câblage physique au déploiement applicatif dans le Cloud.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-brand-500/10 rounded-lg text-brand-400 mt-1">
+                                <i data-lucide="languages" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Langues parlées</h4>
+                                <p class="text-sm text-gray-400">Français (Courant) | Anglais (Intermédiaire)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="p-2 bg-brand-500/10 rounded-lg text-brand-400 mt-1">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Projet PFE d'élite</h4>
+                                <p class="text-sm text-gray-400">Conception complète de l'application de sport World Fitness</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Matrix Section -->
+    <section id="skills" class="py-24 border-t border-gray-900 no-print">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Compétences Clés</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Un écosystème technique équilibré</h2>
+                <p class="text-gray-400 mt-4">De l'architecture d'applications web modernes jusqu'au paramétrage complexe de serveurs physiques.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Languages & Frameworks -->
+                <div class="bg-darkCard/40 border border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-brand-500/5 rounded-full filter blur-xl group-hover:bg-brand-500/10 transition-all"></div>
+                    <div class="w-12 h-12 bg-brand-500/10 border border-brand-500/20 text-brand-400 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="terminal" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Développement Applicatif</h3>
+                    <ul class="space-y-3.5">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                            <span class="text-gray-300 text-sm">PHP (Laravel)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                            <span class="text-gray-300 text-sm">JavaScript (Angular, ES6)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                            <span class="text-gray-300 text-sm">Python & Java</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+                            <span class="text-gray-300 text-sm">HTML5 / CSS3 / Tailwind CSS / Bootstrap</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 2: Cloud & Enterprise Automations -->
+                <div class="bg-darkCard/40 border border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-accentPurp/5 rounded-full filter blur-xl group-hover:bg-accentPurp/10 transition-all"></div>
+                    <div class="w-12 h-12 bg-accentPurp/10 border border-accentPurp/20 text-accentPurp rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="workflow" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Cloud & Automatisation</h3>
+                    <ul class="space-y-3.5">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
+                            <span class="text-gray-300 text-sm">Power Automate (Flux d'entreprise)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
+                            <span class="text-gray-300 text-sm">Environnement Azure Cloud</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
+                            <span class="text-gray-300 text-sm">Microsoft Forms & SharePoint</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
+                            <span class="text-gray-300 text-sm">ERP Dolibarr & Excel Avancé</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Card 3: Network & Security -->
+                <div class="bg-darkCard/40 border border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full filter blur-xl group-hover:bg-emerald-500/10 transition-all"></div>
+                    <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Réseau & Cybersécurité</h3>
+                    <ul class="space-y-3.5">
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span class="text-gray-300 text-sm">Installation & Configuration de serveurs rack</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span class="text-gray-300 text-sm">Réseaux IP & Routage standard</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span class="text-gray-300 text-sm">Kaspersky Endpoint Security</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            <span class="text-gray-300 text-sm">MySQL / Administration de bases de données</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 border-t border-gray-900 bg-darkBg relative no-print">
+        <div class="container mx-auto px-6 max-w-6xl">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Galerie d'Ingénierie</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-2">Mes 12 Projets Phares</h2>
+                <p class="text-gray-400 mt-4">Découvrez les détails complets et visuels de chaque réalisation, triables par domaine technique.</p>
+                
+                <!-- Category Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mt-8">
+                    <button onclick="filterProjects('all')" id="btn-all" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-brand-500 text-white shadow-lg shadow-brand-500/20">Tous les projets</button>
+                    <button onclick="filterProjects('web')" id="btn-web" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-gray-400 bg-darkCard border border-gray-800 hover:text-white hover:border-gray-700 transition-all">Développement Web & E-commerce</button>
+                    <button onclick="filterProjects('cloud')" id="btn-cloud" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-gray-400 bg-darkCard border border-gray-800 hover:text-white hover:border-gray-700 transition-all">Cloud & Automatisation</button>
+                    <button onclick="filterProjects('infra')" id="btn-infra" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-gray-400 bg-darkCard border border-gray-800 hover:text-white hover:border-gray-700 transition-all">Réseau & Infrastructure</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
+                
+                <!-- PROJECT 1: MAPCOM Vitrine -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 1 -->
+                    <div class="h-44 bg-gradient-to-br from-brand-900/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80 relative">
+                        <svg class="w-full h-full text-brand-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="10" width="160" height="80" rx="6" fill="#1e293b" stroke="#0078d4" stroke-width="2"/>
+                            <line x1="20" y1="25" x2="180" y2="25" stroke="#334155" stroke-width="1.5"/>
+                            <circle cx="30" cy="17" r="3" fill="#ef4444"/>
+                            <circle cx="40" cy="17" r="3" fill="#f59e0b"/>
+                            <circle cx="50" cy="17" r="3" fill="#10b981"/>
+                            <path d="M40 45H160M40 60H120" stroke="#0078d4" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M140 70L150 75L140 80V70Z" fill="#a78bfa"/>
+                        </svg>
+                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-brand-400 bg-brand-500/10 px-2.5 py-1 rounded">En Ligne</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-brand-400 font-semibold uppercase tracking-wider">Web Showcase</span>
+                        <h3 class="text-lg font-bold text-white mt-1">MAPCOM TECHNOLOGIE</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Mise en production et optimisation du site vitrine institutionnel officiel de Mapcom Group.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">HTML5/CSS3</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">JavaScript</span>
+                        </div>
+                        <button onclick="openModal(1)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2: World Fitness -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 2 -->
+                    <div class="h-44 bg-gradient-to-br from-indigo-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80 relative">
+                        <svg class="w-full h-full text-indigo-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="15" y="10" width="170" height="80" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+                            <!-- Barbell Visual -->
+                            <rect x="50" y="47" width="100" height="6" rx="3" fill="#6366f1"/>
+                            <rect x="40" y="35" width="10" height="30" rx="3" fill="#818cf8"/>
+                            <rect x="30" y="40" width="8" height="20" rx="2" fill="#a5b4fc"/>
+                            <rect x="150" y="35" width="10" height="30" rx="3" fill="#818cf8"/>
+                            <rect x="162" y="40" width="8" height="20" rx="2" fill="#a5b4fc"/>
+                            <!-- App interface mockup overlay -->
+                            <rect x="80" y="20" width="40" height="15" rx="3" fill="#4f46e5" fill-opacity="0.2" stroke="#6366f1" stroke-width="1"/>
+                            <text x="86" y="30" fill="#a5b4fc" font-size="8" font-weight="bold">RESERVE</text>
+                        </svg>
+                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded">Projet PFE</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-indigo-400 font-semibold uppercase tracking-wider">Application Web</span>
+                        <h3 class="text-lg font-bold text-white mt-1">World Fitness</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Conception & développement d'une application de gestion de salle de sport avec système de réservation et paiements intégrés.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Laravel</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">MySQL</span>
+                        </div>
+                        <button onclick="openModal(2)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3: Transcription Audio-Texte -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 3 -->
+                    <div class="h-44 bg-gradient-to-br from-purple-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-purple-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Spectrogram lines -->
+                            <rect x="20" y="45" width="6" height="10" rx="3" fill="#c084fc"/>
+                            <rect x="32" y="30" width="6" height="40" rx="3" fill="#a855f7"/>
+                            <rect x="44" y="20" width="6" height="60" rx="3" fill="#a855f7"/>
+                            <rect x="56" y="35" width="6" height="30" rx="3" fill="#a855f7"/>
+                            <rect x="68" y="45" width="6" height="10" rx="3" fill="#c084fc"/>
+                            <!-- Arrow conversion flow -->
+                            <path d="M90 50H110M110 50L104 44M110 50L104 56" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Text interface lines representing transcription result -->
+                            <rect x="130" y="25" width="50" height="50" rx="6" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+                            <line x1="140" y1="37" x2="170" y2="37" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="140" y1="47" x2="165" y2="47" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="140" y1="57" x2="160" y2="57" stroke="#a855f7" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-purple-400 font-semibold uppercase tracking-wider">Intelligence Artificielle</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Audio-Texte Converter</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Application web de transcription de fichiers audio en texte écrit (Speech-to-Text) pour gain de productivité.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Python</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Speech Libraries</span>
+                        </div>
+                        <button onclick="openModal(3)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4: Streaming Vidéo -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 4 -->
+                    <div class="h-44 bg-gradient-to-br from-rose-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-rose-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="25" y="15" width="150" height="70" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
+                            <!-- Media play icon -->
+                            <circle cx="100" cy="50" r="20" fill="#f43f5e" fill-opacity="0.2" stroke="#f43f5e" stroke-width="2"/>
+                            <path d="M95 40V60L112 50L95 40Z" fill="#f43f5e"/>
+                            <!-- Progress Timeline overlay -->
+                            <line x1="35" y1="75" x2="165" y2="75" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="35" y1="75" x2="100" y2="75" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="100" cy="75" r="4" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-rose-400 font-semibold uppercase tracking-wider">Projet de Stage</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Plateforme Streaming Vidéo</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Application web de diffusion vidéo avec chargement progressif des médias et gestion de bibliothèque.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">JavaScript</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">HTML5 Video API</span>
+                        </div>
+                        <button onclick="openModal(4)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 5: JCONSULTING Vitrine -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 5 -->
+                    <div class="h-44 bg-gradient-to-br from-emerald-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-emerald-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="15" width="160" height="70" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+                            <!-- Financial growth line -->
+                            <path d="M40 65L70 50L100 55L130 35L160 25" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="160" cy="25" r="4" fill="#a7f3d0"/>
+                            <!-- Business profile mockup lines -->
+                            <rect x="40" y="25" width="40" height="8" rx="2" fill="#34d399" fill-opacity="0.3"/>
+                            <rect x="40" y="38" width="25" height="4" rx="2" fill="#6b7280"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Projet de Stage</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Vitrine JCONSULTING</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Site vitrine professionnel haut de gamme pour présenter les services d'un cabinet d'audit et de consulting.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Bootstrap</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">PHP / JS</span>
+                        </div>
+                        <button onclick="openModal(5)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 6: Gramabusiness E-Commerce -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 6 -->
+                    <div class="h-44 bg-gradient-to-br from-amber-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80 relative">
+                        <svg class="w-full h-full text-amber-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shopping cart -->
+                            <circle cx="70" cy="75" r="6" fill="#f59e0b"/>
+                            <circle cx="130" cy="75" r="6" fill="#f59e0b"/>
+                            <path d="M40 30H55L70 65H140L155 35H62" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Incoming product box mockup -->
+                            <rect x="85" y="15" width="30" height="25" rx="4" fill="#d97706" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.5"/>
+                            <line x1="100" y1="15" x2="100" y2="40" stroke="#f59e0b" stroke-width="1"/>
+                        </svg>
+                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">E-commerce</span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Boutique en Ligne</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Grama Business</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Création d'une plateforme d'e-commerce complète avec gestion du catalogue de produits et processus de commande.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Web technologies</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">MySQL Database</span>
+                        </div>
+                        <button onclick="openModal(6)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 7: LNB Gestion de Stock -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 7 -->
+                    <div class="h-44 bg-gradient-to-br from-cyan-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-cyan-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Box / Palette Grid representing inventory -->
+                            <rect x="30" y="55" width="30" height="30" rx="4" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="2"/>
+                            <rect x="65" y="55" width="30" height="30" rx="4" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="2"/>
+                            <rect x="100" y="55" width="30" height="30" rx="4" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="2"/>
+                            
+                            <rect x="47" y="20" width="30" height="30" rx="4" fill="#22d3ee" fill-opacity="0.1" stroke="#22d3ee" stroke-width="1.5"/>
+                            <rect x="82" y="20" width="30" height="30" rx="4" fill="#22d3ee" fill-opacity="0.1" stroke="#22d3ee" stroke-width="1.5"/>
+                            <!-- QR code scan overlay -->
+                            <path d="M140 15H170V45H140V15Z" stroke="#22d3ee" stroke-width="1.5"/>
+                            <rect x="146" y="21" width="8" height="8" fill="#22d3ee"/>
+                            <rect x="146" y="33" width="8" height="6" fill="#22d3ee"/>
+                            <rect x="158" y="21" width="6" height="8" fill="#22d3ee"/>
+                            <line x1="135" y1="30" x2="175" y2="30" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-cyan-400 font-semibold uppercase tracking-wider">Système d'Information</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Gestion de Stock LNB</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Conception d'une application interne de suivi d'approvisionnement et d'inventaire avec alertes de niveau critique.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">PHP / Laravel</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Stock Control Logic</span>
+                        </div>
+                        <button onclick="openModal(7)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 8: PAC Server Installation -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="infra">
+                    <!-- SVG Visual 8 -->
+                    <div class="h-44 bg-gradient-to-br from-blue-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-blue-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Server Rack visual -->
+                            <rect x="40" y="10" width="120" height="80" rx="4" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
+                            <!-- Unit 1 -->
+                            <rect x="50" y="20" width="100" height="15" rx="2" fill="#0f172a" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="60" cy="27" r="3" fill="#10b981"/>
+                            <circle cx="70" cy="27" r="3" fill="#10b981"/>
+                            <line x1="85" y1="27" x2="140" y2="27" stroke="#475569" stroke-dasharray="3 3"/>
+                            <!-- Unit 2 -->
+                            <rect x="50" y="42" width="100" height="15" rx="2" fill="#0f172a" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="60" cy="49" r="3" fill="#10b981"/>
+                            <circle cx="70" cy="49" r="3" fill="#ef4444" class="animate-pulse"/>
+                            <line x1="85" y1="49" x2="140" y2="49" stroke="#475569" stroke-dasharray="3 3"/>
+                            <!-- Unit 3 -->
+                            <rect x="50" y="64" width="100" height="15" rx="2" fill="#0f172a" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="60" cy="71" r="3" fill="#10b981"/>
+                            <circle cx="70" cy="71" r="3" fill="#10b981"/>
+                            <line x1="85" y1="71" x2="140" y2="71" stroke="#475569" stroke-dasharray="3 3"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider">Réseau & Matériel</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Installation Serveurs Port Cotonou</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Montage physique, intégration réseau et câblage de serveurs en baie rack professionnelle pour le Port Autonome de Cotonou.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Rack Integration</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Network Cabling</span>
+                        </div>
+                        <button onclick="openModal(8)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 9: Flux Automatisation -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="cloud">
+                    <!-- SVG Visual 9 -->
+                    <div class="h-44 bg-gradient-to-br from-violet-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-violet-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Automation flows -->
+                            <rect x="25" y="35" width="40" height="30" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#8b5cf6" stroke-width="2"/>
+                            <rect x="135" y="35" width="40" height="30" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#8b5cf6" stroke-width="2"/>
+                            <!-- Connecting logic path -->
+                            <path d="M65 50H135" stroke="#a78bfa" stroke-width="3" stroke-dasharray="6 4"/>
+                            <!-- Spinning gear representing automation -->
+                            <circle cx="100" cy="50" r="14" fill="#0f172a" stroke="#8b5cf6" stroke-width="2"/>
+                            <path d="M100 32V38M100 62V68M82 50H88M112 50H118" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-violet-400 font-semibold uppercase tracking-wider">Automatisation</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Flux d'Entreprises Power Automate</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Création et synchronisation de tâches d'automatisation de flux administratifs et de traitement de données internes.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Power Automate</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">SharePoint</span>
+                        </div>
+                        <button onclick="openModal(9)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 10: Portail Cabinet Notarial -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="cloud">
+                    <!-- SVG Visual 10 -->
+                    <div class="h-44 bg-gradient-to-br from-indigo-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-indigo-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Secured folder representing law documents -->
+                            <path d="M30 25C30 22.2386 32.2386 20 35 20H70L85 35H165C167.761 35 170 37.2386 170 40V75C170 77.7614 167.761 80 165 80H35C32.2386 80 30 77.7614 30 75V25Z" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
+                            <!-- Lock overlay -->
+                            <rect x="90" y="48" width="20" height="16" rx="3" fill="#4f46e5"/>
+                            <path d="M94 48V42C94 38.6863 96.6863 36 100 36C103.314 36 106 38.6863 106 42V48" stroke="#818cf8" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-indigo-400 font-semibold uppercase tracking-wider">Cloud & Sécurité</span>
+                        <h3 class="text-lg font-bold text-white mt-1">Portail de Dépôt Notarial</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Portail moderne de demande de services juridiques et de dépôt de documents sécurisés pour un cabinet notarial.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Azure Environment</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Microsoft Forms</span>
+                        </div>
+                        <button onclick="openModal(10)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 11: ARCEP Gestion de Stock -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 11 -->
+                    <div class="h-44 bg-gradient-to-br from-emerald-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-emerald-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Shield layout representing institution (ARCEP) -->
+                            <path d="M100 15C120 15 155 25 155 45C155 70 115 85 100 88C85 85 45 70 45 45C45 25 80 15 100 15Z" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+                            <!-- Stock Bars within shield -->
+                            <rect x="75" y="35" width="50" height="8" rx="2" fill="#10b981"/>
+                            <rect x="75" y="48" width="35" height="8" rx="2" fill="#34d399"/>
+                            <rect x="75" y="61" width="20" height="8" rx="2" fill="#a7f3d0"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Collaboration</span>
+                        <h3 class="text-lg font-bold text-white mt-1">App de Stock - ARCEP Bénin</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Participation active à l'élaboration de la solution de gestion de stocks pour l'Autorité de Régulation (ARCEP).</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Enterprise App</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Inventory Architecture</span>
+                        </div>
+                        <button onclick="openModal(11)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PROJECT 12: DEV'S TEAM Portfolio -->
+                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                    <!-- SVG Visual 12 -->
+                    <div class="h-44 bg-gradient-to-br from-brand-900/40 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
+                        <svg class="w-full h-full text-brand-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Team nodes connection -->
+                            <circle cx="50" cy="50" r="14" fill="#0078d4" fill-opacity="0.2" stroke="#0078d4" stroke-width="2"/>
+                            <text x="44" y="55" fill="#60a5fa" font-size="12" font-weight="bold">&lt;&gt;</text>
+                            
+                            <circle cx="150" cy="50" r="14" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
+                            <text x="145" y="55" fill="#c084fc" font-size="12" font-weight="bold">JS</text>
+                            
+                            <path d="M64 50H136" stroke="#0078d4" stroke-width="2" stroke-dasharray="4 4"/>
+                        </svg>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-brand-400 font-semibold uppercase tracking-wider">Agence & Vitrine</span>
+                        <h3 class="text-lg font-bold text-white mt-1">DEV'S TEAM Portfolio</h3>
+                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Site portfolio moderne et réactif développé pour valoriser les projets d'une équipe de développeurs passionnés.</p>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">React Framework</span>
+                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Vercel Deployment</span>
+                        </div>
+                        <button onclick="openModal(12)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                            En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 border-t border-gray-900 bg-darkCard/20 no-print">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center mb-16">
+                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Mon Parcours Chronologique</span>
+                <h2 class="text-3xl font-bold mt-2">Expériences & Éducation</h2>
+            </div>
+
+            <div class="relative border-l-2 border-gray-800 ml-4 md:ml-32 space-y-12">
+                <!-- Node 1: Latest Update Point -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-darkBg"></span>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+                        <span class="text-xs text-brand-400 font-bold font-mono">Juillet 2026 (Présent)</span>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 rounded-full border border-emerald-500/20 self-start md:self-auto">Actif</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mt-2">Recherche d'opportunités & Projets Freelance</h3>
+                    <p class="text-sm text-gray-400 mt-1">Conception de portails d'automatisation et développement web pour des PME.</p>
+                </div>
+
+                <!-- Node 2: Stage M.A. CONSULTING -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-purple-500 border-4 border-darkBg"></span>
+                    <span class="text-xs text-purple-400 font-bold font-mono">Période d'intégration pratique</span>
+                    <h3 class="text-xl font-bold text-white mt-2">Stagiaire Développeur Web</h3>
+                    <h4 class="text-sm text-brand-400 font-semibold mt-1">M.A. CONSULTING | MAPCOM TECHNOLOGIE | 1020 Technologie</h4>
+                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+                        Conception d'applications de streaming vidéo de pointe, réalisation de sites vitrines de grande envergure (JCONSULTING, Mapcom Group) et participation active à l'élaboration de la stratégie logicielle d'entreprises.
+                    </p>
+                </div>
+
+                <!-- Node 3: Academic Path -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-blue-500 border-4 border-darkBg"></span>
+                    <span class="text-xs text-blue-400 font-bold font-mono">Promotion 2023 - 2024</span>
+                    <h3 class="text-xl font-bold text-white mt-2">Licence / Baccalauréat en Systèmes Informatiques</h3>
+                    <h4 class="text-sm text-brand-400 font-semibold mt-1">École Supérieure d'Enseignement Professionnel le Berger (Bénin)</h4>
+                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+                        Apprentissage structuré : Programmation Orientée Objet (POO), Architecture de bases de données, Réseaux LAN/WAN. <br>
+                        <strong>Projet d'Études validé :</strong> Application web complète World Fitness pour réservation de séances sportives avec modules de paiement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 border-t border-gray-900 bg-darkBg no-print">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+                <!-- Info block -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Entrons en relation</span>
+                    <h2 class="text-3xl font-extrabold text-white mt-2">Démarrons votre projet</h2>
+                    <p class="text-gray-400 mt-4 leading-relaxed">
+                        Que ce soit pour automatiser vos tâches fastidieuses avec Power Automate, concevoir une plateforme web performante ou optimiser vos installations serveurs physiques.
+                    </p>
+
+                    <div class="mt-8 space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-400">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-500">Adresse Email Directe</span>
+                                <p class="text-sm text-gray-200"><a href="mailto:djaffmanakel259451@gmail.com" class="hover:text-brand-400 transition-colors">djaffmanakel259451@gmail.com</a></p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-400">
+                                <i data-lucide="phone" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-500">Téléphone & WhatsApp</span>
+                                <p class="text-sm text-gray-200">+229 0190036274</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-400">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <span class="text-xs text-gray-500">Localisation principale</span>
+                                <p class="text-sm text-gray-200">Cotonou, Bénin (Disponible pour déplacements & remote)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Form -->
+                <div class="lg:col-span-7 bg-darkCard/30 border border-gray-800/80 p-8 rounded-2xl relative">
+                    <form id="contact-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre Nom</label>
+                                <input type="text" id="form-name" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre Email</label>
+                                <input type="email" id="form-email" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Sujet de conversation</label>
+                            <input type="text" id="form-subject" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre message</label>
+                            <textarea id="form-message" rows="4" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors" placeholder="Décrivez votre projet informatique ou d'automatisation..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
+                            Envoyer ma demande <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                    
+                    <!-- Form Toast feedback -->
+                    <div id="toast-message" class="hidden absolute inset-0 bg-darkCard/95 rounded-2xl flex flex-col items-center justify-center text-center p-6 transition-all duration-300">
+                        <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Message envoyé avec succès !</h3>
+                        <p class="text-gray-400 text-sm mt-2 max-w-sm">Merci pour votre intérêt. Jean-Claude Aimé Manakel vous recontactera sous 24 à 48 heures.</p>
+                        <button onclick="resetContactForm()" class="mt-6 px-4 py-2 bg-gray-800 hover:bg-gray-700 text-xs text-white rounded-lg transition-colors">Renvoyer un autre message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Detail Modal Backdrop -->
+    <div id="project-modal" class="fixed inset-0 bg-darkBg/95 backdrop-blur-sm z-50 flex items-center justify-center p-4 md:p-6 hidden no-print">
+        <div class="bg-darkCard border border-gray-800 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-gray-800 flex justify-between items-start">
+                <div>
+                    <span id="modal-category" class="text-xs font-semibold text-brand-400 uppercase tracking-widest">Catégorie</span>
+                    <h3 id="modal-title" class="text-2xl font-bold text-white mt-1">Titre du Projet</h3>
+                </div>
+                <button onclick="closeModal()" class="p-1 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Content (Scrollable) -->
+            <div class="p-6 space-y-6 overflow-y-auto" id="modal-body-container">
+                <div>
+                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Contexte du Projet & Mission</h4>
+                    <p id="modal-desc" class="text-gray-300 text-sm leading-relaxed">Description longue du projet...</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-800">
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Technologies mises en œuvre</h4>
+                        <div id="modal-tags" class="flex flex-wrap gap-2">
+                            <!-- Populated on open -->
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Statut ou Liens directs</h4>
+                        <div id="modal-links" class="flex flex-col gap-2.5">
+                            <!-- Populated on open -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINT-ONLY CV LAYOUT (Hidden on web UI, active only for CTRL+P) -->
+    <div class="hidden print:block text-black p-8 max-w-4xl mx-auto bg-white text-xs">
+        <div class="flex justify-between items-start border-b-2 border-gray-900 pb-4 mb-6">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Jean-Claude Aimé Manakel HOUESSOU</h1>
+                <p class="text-sm font-semibold text-gray-700 mt-1">Ingénieur en systèmes informatiques et logiciels</p>
+                <p class="mt-2">Cotonou, Bénin | +229 0190036274 | djaffmanakel259451@gmail.com</p>
+            </div>
+            <div class="text-right">
+                <p class="font-bold">Dernière mise à jour : Juillet 2026</p>
+                <p>https://dev-s-team-4mwfw1l13-manake100-s-projects.vercel.app/</p>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div>
+                <h2 class="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">Objectif Professionnel</h2>
+                <p class="leading-relaxed">
+                    Ingénieur en systèmes informatiques et logiciels passionné par le développement web et les nouvelles technologies, je souhaite mettre à profit mes compétences poussées en Python, PHP, JavaScript, automatisation de flux (Power Automate) et architecture réseau dans vos projets d'envergure.
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">Compétences Techniques</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p><strong>Langages :</strong> Python, PHP, Java, JavaScript</p>
+                        <p><strong>Frameworks :</strong> Laravel, Angular, Bootstrap, Tailwind</p>
+                    </div>
+                    <div>
+                        <p><strong>Cloud & Automatisation :</strong> Environnement Azure, Power Automate, SharePoint, MS Forms</p>
+                        <p><strong>Réseau & Outils :</strong> Configuration serveurs rack, Réseaux IP, Kaspersky Solutions, MySQL</p>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">Éducation</h2>
+                <p><strong>École Supérieure d'Enseignement Professionnel le Berger (Bénin)</strong> — Baccalauréat/Licence en systèmes informatiques et logiciels (2023-2024)</p>
+                <p class="text-gray-600 mt-1">Cours majeurs: Programmation Orientée Objet (POO), Conception de bases de données, Réseaux IP. Projet de fin d'études : World Fitness (gestion complète d'une salle de sport avec paiement).</p>
+            </div>
+
+            <div>
+                <h2 class="text-sm font-bold uppercase border-b border-gray-300 pb-1 mb-2">Expériences & Projets notables</h2>
+                <ul class="space-y-2 list-disc list-inside">
+                    <li><strong>M.A. CONSULTING / MAPCOM TECHNOLOGIE</strong> — Stagiaire Développeur Web.</li>
+                    <li><strong>World Fitness</strong> — Application de gestion avec module de réservation et paiement.</li>
+                    <li><strong>Port Autonome de Cotonou</strong> — Installation, câblage et configuration de serveurs en baie rack.</li>
+                    <li><strong>Cabinet Notarial</strong> — Création d'un portail Azure sécurisé de dépôt de documents automatisé.</li>
+                    <li><strong>ARCEP Bénin</strong> — Co-conception de l'application de gestion de stock institutionnelle.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="py-12 border-t border-gray-900 bg-darkBg text-center text-sm text-gray-500 no-print">
+        <p class="font-semibold text-gray-400 mb-2">Jean-Claude Aimé Manakel HOUESSOU</p>
+        <p>&copy; 2026. Fièrement construit à Cotonou, Bénin. Tous droits réservés.</p>
+        <p class="text-xs text-gray-600 mt-2">Dernière mise à jour du portfolio : Juillet 2026</p>
+    </footer>
+
+    <!-- Dynamic JS Logic -->
+    <script>
+        // Init Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle logic
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on click of links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Filter projects logic
+        function filterProjects(category) {
+            const cards = document.querySelectorAll('.project-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            // Reset active button class
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/20');
+                btn.classList.add('text-gray-400', 'bg-darkCard', 'border', 'border-gray-800');
+            });
+
+            // Set active button styles
+            const activeBtn = document.getElementById(`btn-${category}`);
+            activeBtn.classList.remove('text-gray-400', 'bg-darkCard', 'border', 'border-gray-800');
+            activeBtn.classList.add('bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/20');
+
+            // Toggle card visibility
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Project Database for interactive Modal
+        const projectsData = {
+            1: {
+                title: "MAPCOM TECHNOLOGIE",
+                category: "Développement Web Vitrine",
+                desc: "Refonte et mise en ligne du site web d'entreprise de MAPCOM TECHNOLOGIE (actuellement en production). Ma mission consistait à s'assurer de la réactivité mobile totale, à configurer la sécurité contre les injections standards et à fluidifier la navigation pour les partenaires nationaux et internationaux de l'entreprise.",
+                tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design", "SEO Integration"],
+                links: [
+                    { label: "Visiter le site en ligne", url: "https://www.mapcom-group.com/", target: "_blank", primary: true }
+                ]
+            },
+            2: {
+                title: "World Fitness",
+                category: "Application Web de Gestion de Sport",
+                desc: "Mon projet d'études phare. Il s'agit d'une application de gestion complète d'une salle de sport. Elle intègre un système robuste de réservation de créneaux d'entraînement, de gestion des adhésions annuelles et mensuelles des membres, et un traitement de simulation de transactions de paiement en ligne hautement sécurisé.",
+                tags: ["PHP (Laravel)", "MySQL Database", "Auth Guard", "Paiement Gateway Demo"],
+                links: [
+                    { label: "Projet de soutenance", primary: true }
+                ]
+            },
+            3: {
+                title: "Transcription Audio-Texte",
+                category: "Intelligence Artificielle & Productivité",
+                desc: "Un projet personnel innovant né d'un besoin de productivité. Cette plateforme web autonome permet de charger un fichier audio (MP3, WAV) et d'en extraire le texte instantanément à l'aide de bibliothèques d'intelligence artificielle de décodage acoustique. C'est un outil indispensable pour les prises de notes rapides.",
+                tags: ["Python", "Speech Recognition", "Web Flask/Django Integration", "API REST"],
+                links: [
+                    { label: "Indisponible", primary: true }
+                ]
+            },
+            4: {
+                title: "Plateforme Streaming Vidéo",
+                category: "Projet de Stage - M.A. Consulting",
+                desc: "Conception et implémentation d'une plateforme web robuste pour la lecture fluide de vidéos en ligne en format progressif (Streaming), limitant la consommation de bande passante. Intègre la gestion des comptes utilisateurs, l'historique de lecture et les catégories thématiques.",
+                tags: ["JavaScript ES6", "HTML5 Video API", "Node.js (Backend Demo)", "Responsive UI"],
+                links: [
+                    { label: "Code Source & Documentation", url: "https://github.com/DJAFF00/Streaming", target: "_blank", primary: true }
+                ]
+            },
+            5: {
+                title: "Site Web Vitrine pour JCONSULTING",
+                category: "Projet de Stage",
+                desc: "Développement complet du site vitrine institutionnel de JCONSULTING. L'accent a été mis sur la sobriété graphique, le sérieux professionnel d'un cabinet d'audit juridique et financier, et un temps de chargement ultra-rapide inférieur à 1 seconde.",
+                tags: ["Bootstrap CSS", "Vanilla JavaScript", "PHP Core", "Fast Rendering"],
+                // links: [
+                //     { label: "Demander une démo", url: "mailto:djaffmanakel259451@gmail.com", target: "_self", primary: true }
+                // ]
+            },
+            6: {
+                title: "Grama Business",
+                category: "Site Web E-Commerce",
+                desc: "Mise en ligne et paramétrage technique du site de e-commerce Grama Business, accessible sur le web. Le système gère les fiches produits dynamiques, l'ajout interactif au panier de courses, et l'envoi d'emails récapitulatifs automatiques de facturation au client.",
+                tags: ["Web technologies", "MySQL Database Integration", "SMTP Server Setup"],
+                links: [
+                    { label: "Visiter la plateforme", url: "http://gramabusiness.wuaze.com", target: "_blank", primary: true }
+                ]
+            },
+            7: {
+                title: "Gestion de Stock LNB",
+                category: "Application Web d'Entreprise",
+                desc: "Développement sur-mesure d'un outil agile de gestion des ressources logistiques pour LNB. Le programme offre un aperçu immédiat sur l'état des entrées/sorties en entrepôt, les alertes d'obsolescence et de rupture imminente, réduisant significativement les pertes de l'entreprise.",
+                tags: ["PHP (Laravel Framework)", "MySQL", "Control Panel", "PDF Generation Reports"],
+                links: [
+                    { label: "Demander une présentation", url: "mailto:djaffmanakel259451@gmail.com", target: "_self", primary: true }
+                ]
+            },
+            8: {
+                title: "Installation Serveurs PAC",
+                category: "Réseau, Systèmes & Infrastructure",
+                desc: "Mission technique d'infrastructure de grande envergure réalisée au Port Autonome de Cotonou. J'ai configuré physiquement, assemblé et raccordé les serveurs de données en rack dans les armoires informatiques sécurisées. Configuration des adresses IP d'administration de la baie.",
+                tags: ["Rack Servers Installation", "IP Routing", "Enterprise Infrastructure Network", "Cabling CAT6"],
+                // links: [
+                //     { label: "Fiche Technique / Contact", url: "#contact", target: "_self", primary: true }
+                // ]
+            },
+            9: {
+                title: "Automatisation de Flux Métiers",
+                category: "Automatisation de Processus (RPA)",
+                desc: "Développement et configuration d'automates logiciels d'entreprise à l'aide de la suite Microsoft Power Automate. Ces scripts intelligents lient les soumissions de formulaires (Microsoft Forms) au dépôt sécurisé sur SharePoint, tout en alertant immédiatement les services responsables par notifications automatisées.",
+                tags: ["Microsoft Power Automate", "SharePoint", "Office 365 integrations", "JSON Data Formatting"],
+                links: [
+                    { label: "Demander une automatisation", url: "#contact", target: "_self", primary: true }
+                ]
+            },
+            10: {
+                title: "Portail Sécurisé pour Cabinet Notarial",
+                category: "Solutions Cloud & Sécurité",
+                desc: "Création et intégration sécurisée d'un portail de collecte, tri et classification automatique de pièces justificatives d'identité et de dossiers clients pour un grand cabinet notarial. Diminue drastiquement le temps de traitement des dossiers tout en respectant l'intégrité des données personnelles.",
+                tags: ["Azure Cloud", "Microsoft Forms", "Data Guard Security", "Automated Flow"],
+                links: [
+                    { label: "Accéder au Portail", url: "https://green-plant-0a51c0010.7.azurestaticapps.net/", target: "_blank", primary: true }
+                ]
+            },
+            11: {
+                title: "App de Stock - ARCEP Bénin",
+                category: "Collaboration Professionnelle",
+                desc: "Participation conjointe à l'écriture de la structure logique de la base de données et de l'interface d'administration de la solution de suivi matériel interne pour l'Autorité de Régulation des Communications Électroniques et de la Poste (ARCEP) du Bénin.",
+                tags: ["SQL Architecture", "Laravel", "Institutional App Customizations", "Data Sanitization"],
+                links: [
+                    { label: "Demander une automatisation", url: "#contact", target: "_self", primary: true }
+                ]
+            },
+            12: {
+                title: "DEV'S TEAM Portfolio",
+                category: "Portfolio d'Agence Web",
+                desc: "Création et hébergement en ligne du portfolio d'équipe DEV'S TEAM. Ce site regroupe les compétences collectives de notre agence, présente nos technologies de prédilection et permet aux clients de prendre directement contact en ligne grâce à une interface ergonomique et dynamique.",
+                tags: ["Vercel Deployments", "Tailwind CSS Layouts", "Collaborative Git Workflow", "React Framework"],
+                links: [
+                    { label: "Voir le Portfolio en ligne", url: "https://dev-s-team-4mwfw1l13-manakel00-s-projects.vercel.app/", target: "_blank", primary: true }
+                ]
+            }
+        };
+
+        // Open Modal Logic
+        function openModal(projectId) {
+            const data = projectsData[projectId];
+            if (!data) return;
+
+            document.getElementById('modal-title').innerText = data.title;
+            document.getElementById('modal-category').innerText = data.category;
+            document.getElementById('modal-desc').innerText = data.desc;
+
+            // Generate tech tags
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            data.tags.forEach(tag => {
+                const tagEl = document.createElement('span');
+                tagEl.className = 'text-xs bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg border border-gray-700';
+                tagEl.innerText = tag;
+                tagsContainer.appendChild(tagEl);
+            });
+
+            // Generate links
+            const linksContainer = document.getElementById('modal-links');
+            linksContainer.innerHTML = '';
+            data.links.forEach(link => {
+                const linkEl = document.createElement('a');
+                linkEl.href = link.url;
+                if (link.target) linkEl.target = link.target;
+                linkEl.className = link.primary 
+                    ? 'px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-center text-xs text-white font-bold rounded-xl transition-all shadow-md shadow-brand-500/20'
+                    : 'px-4 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-center text-xs text-brand-400 font-bold rounded-xl transition-all';
+                linkEl.innerText = link.label;
+                linksContainer.appendChild(linkEl);
+            });
+
+            // Show Modal
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden'); // Disable body scroll
+        }
+
+        // Close Modal Logic
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            document.body.classList.remove('overflow-hidden'); // Enable body scroll
+        }
+
+        // Close modal when clicking outside contents
+        document.getElementById('project-modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+
+        // Contact Form Submission Action
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Collect Form Values (Simulated send)
+            const name = document.getElementById('form-name').value;
+            const email = document.getElementById('form-email').value;
+            const subject = document.getElementById('form-subject').value;
+            const message = document.getElementById('form-message').value;
+
+            // Show simulated Success State (Toast inside frame)
+            const toast = document.getElementById('toast-message');
+            toast.classList.remove('hidden');
+        }
+
+        // Reset contact form
+        function resetContactForm() {
+            document.getElementById('contact-form').reset();
+            const toast = document.getElementById('toast-message');
+            toast.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
