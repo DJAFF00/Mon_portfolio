@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr" class="scroll-smooth dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -46,11 +46,17 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
             background: #090d16;
         }
         ::-webkit-scrollbar-thumb {
-            background: #1f2937;
+            background: #cbd5e1;
             border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #1f2937;
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #0078d4;
@@ -71,39 +77,55 @@
         }
     </style>
 </head>
-<body class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 dark:bg-darkBg text-slate-800 dark:text-gray-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
     <!-- Navigation -->
-    <header class="fixed top-0 left-0 w-full z-40 bg-darkBg/80 backdrop-blur-md border-b border-gray-800 no-print">
+    <header class="fixed top-0 left-0 w-full z-40 bg-white/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-slate-200 dark:border-gray-800 no-print transition-colors">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="flex items-center gap-2 text-xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-accentPurp">
-                <span class="p-1.5 bg-brand-500/10 border border-brand-500/20 rounded-lg text-brand-400">JCM</span>
+            <a href="#" class="flex items-center gap-2 text-xl font-extrabold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-accentPurp dark:from-brand-400 dark:to-accentPurp">
+                <span class="p-1.5 bg-brand-500/10 border border-brand-500/20 rounded-lg text-brand-500 dark:text-brand-400">JCM</span>
                 HOUESSOU
             </a>
             
             <!-- Desktop Links -->
             <div class="hidden md:flex space-x-8 items-center">
-                <a href="#about" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">À Propos</a>
-                <a href="#skills" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">Compétences</a>
-                <a href="#projects" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">Projets</a>
-                <a href="#experience" class="text-sm font-medium text-gray-300 hover:text-brand-400 transition-colors">Expériences</a>
+                <a href="#about" class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 transition-colors">À Propos</a>
+                <a href="#skills" class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Compétences</a>
+                <a href="#projects" class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Projets</a>
+                <a href="#experience" class="text-sm font-medium text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Expériences</a>
+                
+                <!-- Dark Mode Toggle Button -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-gray-800/60 border border-slate-200 dark:border-gray-700/50 text-slate-600 dark:text-gray-300 hover:text-brand-500 transition-all" aria-label="Toggle Theme">
+                    <i data-lucide="sun" id="theme-toggle-sun" class="w-5 h-5 hidden"></i>
+                    <i data-lucide="moon" id="theme-toggle-moon" class="w-5 h-5"></i>
+                </button>
+
                 <a href="#contact" class="px-4 py-2 text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white rounded-xl transition-all shadow-lg shadow-brand-500/25 flex items-center gap-2">
                     <i data-lucide="mail" class="w-4 h-4"></i> Contact
                 </a>
             </div>
 
-            <!-- Mobile Menu Toggle Button -->
-            <button id="mobile-menu-toggle" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
-                <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
-            </button>
+            <!-- Mobile Actions -->
+            <div class="flex items-center gap-4 md:hidden">
+                <!-- Dark Mode Toggle Button (Mobile) -->
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-gray-800/60 border border-slate-200 dark:border-gray-700/50 text-slate-600 dark:text-gray-300 hover:text-brand-500 transition-all" aria-label="Toggle Theme">
+                    <i data-lucide="sun" id="theme-toggle-sun-mob" class="w-5 h-5 hidden"></i>
+                    <i data-lucide="moon" id="theme-toggle-moon-mob" class="w-5 h-5"></i>
+                </button>
+                
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-toggle" class="text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-white focus:outline-none">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
         </nav>
 
         <!-- Mobile Navigation Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-darkBg border-b border-gray-800 px-6 py-4 space-y-4 transition-all">
-            <a href="#about" class="block text-gray-300 hover:text-brand-400 py-2">À Propos</a>
-            <a href="#skills" class="block text-gray-300 hover:text-brand-400 py-2">Compétences</a>
-            <a href="#projects" class="block text-gray-300 hover:text-brand-400 py-2">Projets</a>
-            <a href="#experience" class="block text-gray-300 hover:text-brand-400 py-2">Expériences</a>
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-darkBg border-b border-slate-200 dark:border-gray-800 px-6 py-4 space-y-4 transition-all">
+            <a href="#about" class="block text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 py-2">À Propos</a>
+            <a href="#skills" class="block text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 py-2">Compétences</a>
+            <a href="#projects" class="block text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 py-2">Projets</a>
+            <a href="#experience" class="block text-slate-600 dark:text-gray-300 hover:text-brand-500 dark:hover:text-brand-400 py-2">Expériences</a>
             <a href="#contact" class="block w-full text-center px-4 py-2.5 bg-brand-500 text-white rounded-xl font-semibold">Me contacter</a>
         </div>
     </header>
@@ -111,107 +133,106 @@
     <!-- Hero Section -->
     <section class="min-h-screen flex items-center justify-center pt-24 px-6 relative overflow-hidden no-print">
         <!-- Grid Background & Blobs -->
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f29370a_1px,transparent_1px),linear-gradient(to_bottom,#1f29370a_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#00000005_1px,transparent_1px),linear-gradient(to_bottom,#00000005_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#1f29370a_1px,transparent_1px),linear-gradient(to_bottom,#1f29370a_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
         <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-brand-500/10 rounded-full filter blur-[120px] pointer-events-none"></div>
         <div class="absolute bottom-1/4 left-1/4 w-96 h-96 bg-accentPurp/10 rounded-full filter blur-[120px] pointer-events-none"></div>
 
         <div class="container mx-auto text-center relative z-10 max-w-4xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-brand-400 bg-brand-500/10 rounded-full border border-brand-500/20 mb-8 animate-pulse">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold text-brand-600 dark:text-brand-400 bg-brand-500/10 rounded-full border border-brand-500/20 mb-8 animate-pulse">
                 <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
                 Ingénieur disponible pour projets innovants
             </div>
             
-            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight leading-none">
+            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight leading-none text-slate-900 dark:text-white">
                 Concevoir l'avenir <br class="hidden md:inline">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-brand-500 to-accentPurp">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-brand-600 to-accentPurp dark:from-brand-400 dark:via-brand-500 dark:to-accentPurp">
                     Logiciel & Cloud
                 </span>
             </h1>
 
-            <p class="text-lg md:text-xl text-gray-400 mt-8 max-w-2xl mx-auto font-light leading-relaxed">
-                Moi c'est <strong class="text-gray-100 font-semibold">Jean-Claude Aimé Manakel HOUESSOU</strong>. Ingénieur en systèmes informatiques et logiciels, passionné par le développement web (Laravel, Angular), les réseaux, et l'automatisation intelligente (Azure, Power Automate).
+            <p class="text-lg md:text-xl text-slate-600 dark:text-gray-400 mt-8 max-w-2xl mx-auto font-light leading-relaxed">
+                Moi c'est <strong class="text-slate-900 dark:text-gray-100 font-semibold">Jean-Claude Aimé Manakel HOUESSOU</strong>. Ingénieur en systèmes informatiques et logiciels, passionné par le développement web (Laravel, Angular), les réseaux, et l'automatisation intelligente (Azure, Power Automate).
             </p>
 
             <div class="mt-12 flex flex-col sm:flex-row justify-center items-center gap-4">
                 <a href="#projects" class="w-full sm:w-auto px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white font-semibold rounded-xl transition-all shadow-xl shadow-brand-500/30 flex justify-center items-center gap-2">
                     Découvrir mes réalisations <i data-lucide="arrow-down" class="w-5 h-5"></i>
                 </a>
-                <!-- Modification ici pour télécharger directement le fichier PDF présent sur le dépôt GitHub -->
-                <a href="CV_Jean_Claude_Aimé_Manakel_HOUESSOU.pdf" download="CV_Jean_Claude_Aimé_Manakel_HOUESSOU.pdf" class="w-full sm:w-auto px-8 py-4 bg-darkCard hover:bg-gray-800 text-gray-300 font-semibold rounded-xl border border-gray-800 transition-all flex justify-center items-center gap-2">
+                <a href="CV_Jean_Claude_Aimé_Manakel_HOUESSOU.pdf" download="CV_Jean_Claude_Aimé_Manakel_HOUESSOU.pdf" class="w-full sm:w-auto px-8 py-4 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 text-slate-800 dark:text-gray-300 font-semibold rounded-xl border border-slate-200 dark:border-gray-800 transition-all flex justify-center items-center gap-2 shadow-md">
                     <i data-lucide="download" class="w-5 h-5"></i> Télécharger mon CV (PDF)
                 </a>
             </div>
 
             <!-- Quick stats bar -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-10 border-t border-gray-800/60 text-left">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-20 pt-10 border-t border-slate-200 dark:border-gray-800/60 text-left">
                 <div>
-                    <span class="text-3xl font-extrabold text-white">12+</span>
-                    <p class="text-sm text-gray-400 mt-1">Projets d'ingénierie livrés</p>
+                    <span class="text-3xl font-extrabold text-slate-900 dark:text-white">12+</span>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Projets d'ingénierie livrés</p>
                 </div>
                 <div>
-                    <span class="text-3xl font-extrabold text-brand-400">4+</span>
-                    <p class="text-sm text-gray-400 mt-1">Langages de prédilection</p>
+                    <span class="text-3xl font-extrabold text-brand-500 dark:text-brand-400">4+</span>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Langages de prédilection</p>
                 </div>
                 <div>
                     <span class="text-3xl font-extrabold text-accentPurp">Microsoft</span>
-                    <p class="text-sm text-gray-400 mt-1">Power Automate & Azure</p>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Power Automate & Azure</p>
                 </div>
                 <div>
-                    <span class="text-3xl font-extrabold text-emerald-400">Kaspersky</span>
-                    <p class="text-sm text-gray-400 mt-1">Certifié Security solutions</p>
+                    <span class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">Kaspersky</span>
+                    <p class="text-sm text-slate-500 dark:text-gray-400 mt-1">Certifié Security solutions</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-24 border-t border-gray-900 bg-darkCard/20 no-print">
+    <section id="about" class="py-24 border-t border-slate-200 dark:border-gray-900 bg-white dark:bg-darkCard/20 no-print transition-colors">
         <div class="container mx-auto px-6 max-w-6xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
                 <!-- Visual badge/profile concept -->
                 <div class="lg:col-span-5 relative flex justify-center">
                     <div class="relative w-80 h-80 bg-gradient-to-tr from-brand-500 to-accentPurp rounded-3xl p-1 shadow-2xl shadow-brand-500/10">
-                        <div class="w-full h-full bg-darkBg rounded-[22px] p-6 flex flex-col justify-between">
+                        <div class="w-full h-full bg-slate-50 dark:bg-darkBg rounded-[22px] p-6 flex flex-col justify-between transition-colors">
                             <div class="flex justify-between items-start">
-                                <i data-lucide="shield" class="w-10 h-10 text-emerald-400"></i>
-                                <span class="px-2 py-1 text-[10px] uppercase font-bold tracking-wider text-emerald-400 bg-emerald-500/10 rounded border border-emerald-500/20">Kaspersky Certified</span>
+                                <i data-lucide="shield" class="w-10 h-10 text-emerald-500 dark:text-emerald-400"></i>
+                                <span class="px-2 py-1 text-[10px] uppercase font-bold tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded border border-emerald-500/20">Kaspersky Certified</span>
                             </div>
                             <div>
-                                <h3 class="text-2xl font-bold text-white">J.C. Manakel</h3>
-                                <p class="text-sm text-brand-400 font-semibold mt-1">DEV</p>
-                                <p class="text-xs text-gray-500 mt-3">Spécialiste Béninois en infrastructures & applications interconnectées.</p>
+                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">J.C. Manakel</h3>
+                                <p class="text-sm text-brand-600 dark:text-brand-400 font-semibold mt-1">DEV</p>
+                                <p class="text-xs text-slate-500 dark:text-gray-500 mt-3">Spécialiste Béninois en infrastructures & applications interconnectées.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest">Mon Parcours</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2">Allier rigueur académique et projets de terrain</h2>
-                    <p class="text-gray-400 mt-6 leading-relaxed">
+                    <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest">Mon Parcours</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Allier rigueur académique et projets de terrain</h2>
+                    <p class="text-slate-600 dark:text-gray-400 mt-6 leading-relaxed">
                         Diplômé d'un **Baccalauréat/Licence en Systèmes Informatiques et Logiciels** à l'<em>École Supérieure d'Enseignement Professionnel le Berger</em> au Bénin, j'ai axé mes compétences sur le développement agile, l'administration de bases de données, et l'intégration continue.
                     </p>
-                    <p class="text-gray-400 mt-4 leading-relaxed">
+                    <p class="text-slate-600 dark:text-gray-400 mt-4 leading-relaxed">
                         Mon stage chez <strong>M.A. CONSULTING</strong> et mes collaborations d'infrastructure, notamment le déploiement matériel au <strong>Port Autonome de Cotonou</strong>, me permettent de proposer des architectures robustes, du câblage physique au déploiement applicatif dans le Cloud.
                     </p>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
                         <div class="flex items-start gap-3">
-                            <div class="p-2 bg-brand-500/10 rounded-lg text-brand-400 mt-1">
+                            <div class="p-2 bg-brand-500/10 rounded-lg text-brand-500 dark:text-brand-400 mt-1">
                                 <i data-lucide="languages" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-white">Langues parlées</h4>
-                                <p class="text-sm text-gray-400">Français (Courant) | Anglais (Intermédiaire)</p>
+                                <h4 class="font-semibold text-slate-900 dark:text-white">Langues parlées</h4>
+                                <p class="text-sm text-slate-600 dark:text-gray-400">Français (Courant) | Anglais (Intermédiaire)</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-3">
-                            <div class="p-2 bg-brand-500/10 rounded-lg text-brand-400 mt-1">
+                            <div class="p-2 bg-brand-500/10 rounded-lg text-brand-500 dark:text-brand-400 mt-1">
                                 <i data-lucide="book-open" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <h4 class="font-semibold text-white">Projet PFE d'élite</h4>
-                                <p class="text-sm text-gray-400">Conception complète de l'application de sport World Fitness</p>
+                                <h4 class="font-semibold text-slate-900 dark:text-white">Projet PFE d'élite</h4>
+                                <p class="text-sm text-slate-600 dark:text-gray-400">Conception complète de l'application de sport World Fitness</p>
                             </div>
                         </div>
                     </div>
@@ -221,92 +242,92 @@
     </section>
 
     <!-- Skills Matrix Section -->
-    <section id="skills" class="py-24 border-t border-gray-900 no-print">
+    <section id="skills" class="py-24 border-t border-slate-200 dark:border-gray-900 no-print">
         <div class="container mx-auto px-6 max-w-6xl">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Compétences Clés</span>
-                <h2 class="text-3xl md:text-4xl font-bold mt-2">Un écosystème technique équilibré</h2>
-                <p class="text-gray-400 mt-4">De l'architecture d'applications web modernes jusqu'au paramétrage complexe de serveurs physiques.</p>
+                <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest font-mono">Compétences Clés</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2 text-slate-900 dark:text-white">Un écosystème technique équilibré</h2>
+                <p class="text-slate-600 dark:text-gray-400 mt-4">De l'architecture d'applications web modernes jusqu'au paramétrage complexe de serveurs physiques.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <!-- Card 1: Languages & Frameworks -->
-                <div class="bg-darkCard/40 border border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                <div class="bg-white dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300 shadow-sm hover:shadow-lg">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-brand-500/5 rounded-full filter blur-xl group-hover:bg-brand-500/10 transition-all"></div>
-                    <div class="w-12 h-12 bg-brand-500/10 border border-brand-500/20 text-brand-400 rounded-xl flex items-center justify-center mb-6">
+                    <div class="w-12 h-12 bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 rounded-xl flex items-center justify-center mb-6">
                         <i data-lucide="terminal" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Développement Applicatif</h3>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Développement Applicatif</h3>
                     <ul class="space-y-3.5">
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
-                            <span class="text-gray-300 text-sm">PHP (Laravel)</span>
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">PHP (Laravel)</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
-                            <span class="text-gray-300 text-sm">JavaScript (Angular, ES6)</span>
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">JavaScript (Angular, ES6)</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
-                            <span class="text-gray-300 text-sm">Python & Java</span>
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">Python & Java</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-brand-400"></span>
-                            <span class="text-gray-300 text-sm">HTML5 / CSS3 / Tailwind CSS / Bootstrap</span>
+                            <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">HTML5 / CSS3 / Tailwind / Bootstrap</span>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Card 2: Cloud & Enterprise Automations -->
-                <div class="bg-darkCard/40 border border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                <div class="bg-white dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300 shadow-sm hover:shadow-lg">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-accentPurp/5 rounded-full filter blur-xl group-hover:bg-accentPurp/10 transition-all"></div>
                     <div class="w-12 h-12 bg-accentPurp/10 border border-accentPurp/20 text-accentPurp rounded-xl flex items-center justify-center mb-6">
                         <i data-lucide="workflow" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Cloud & Automatisation</h3>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Cloud & Automatisation</h3>
                     <ul class="space-y-3.5">
                         <li class="flex items-center gap-3">
                             <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
-                            <span class="text-gray-300 text-sm">Power Automate (Flux d'entreprise)</span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">Power Automate (Flux d'entreprise)</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
-                            <span class="text-gray-300 text-sm">Environnement Azure Cloud</span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">Environnement Azure Cloud</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
-                            <span class="text-gray-300 text-sm">Microsoft Forms & SharePoint</span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">Microsoft Forms & SharePoint</span>
                         </li>
                         <li class="flex items-center gap-3">
                             <span class="w-2 h-2 rounded-full bg-accentPurp"></span>
-                            <span class="text-gray-300 text-sm">ERP Dolibarr & Excel Avancé</span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">ERP Dolibarr & Excel Avancé</span>
                         </li>
                     </ul>
                 </div>
 
                 <!-- Card 3: Network & Security -->
-                <div class="bg-darkCard/40 border border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300">
+                <div class="bg-white dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800 p-8 rounded-2xl relative overflow-hidden group hover:border-brand-500/30 transition-all duration-300 shadow-sm hover:shadow-lg">
                     <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full filter blur-xl group-hover:bg-emerald-500/10 transition-all"></div>
-                    <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl flex items-center justify-center mb-6">
+                    <div class="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-6">
                         <i data-lucide="server" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Réseau & Cybersécurité</h3>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Réseau & Cybersécurité</h3>
                     <ul class="space-y-3.5">
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span class="text-gray-300 text-sm">Installation & Configuration de serveurs rack</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">Installation & Configuration de serveurs rack</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span class="text-gray-300 text-sm">Réseaux IP & Routage standard</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">Réseaux IP & Routage standard</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span class="text-gray-300 text-sm">Kaspersky Endpoint Security</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">Kaspersky Endpoint Security</span>
                         </li>
                         <li class="flex items-center gap-3">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span class="text-gray-300 text-sm">MySQL / Administration de bases de données</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400"></span>
+                            <span class="text-slate-700 dark:text-gray-300 text-sm">MySQL / Administration de bases</span>
                         </li>
                     </ul>
                 </div>
@@ -315,19 +336,19 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-24 border-t border-gray-900 bg-darkBg relative no-print">
+    <section id="projects" class="py-24 border-t border-slate-200 dark:border-gray-900 bg-white dark:bg-darkBg relative no-print transition-colors">
         <div class="container mx-auto px-6 max-w-6xl">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Galerie d'Ingénierie</span>
-                <h2 class="text-3xl md:text-5xl font-extrabold mt-2">Mes 12 Projets Phares</h2>
-                <p class="text-gray-400 mt-4">Découvrez les détails complets et visuels de chaque réalisation, triables par domaine technique.</p>
+                <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest font-mono">Galerie d'Ingénierie</span>
+                <h2 class="text-3xl md:text-5xl font-extrabold mt-2 text-slate-900 dark:text-white">Mes 12 Projets Phares</h2>
+                <p class="text-slate-600 dark:text-gray-400 mt-4">Découvrez les détails complets et visuels de chaque réalisation, triables par domaine technique.</p>
                 
                 <!-- Category Filters -->
                 <div class="flex flex-wrap justify-center gap-3 mt-8">
                     <button onclick="filterProjects('all')" id="btn-all" class="filter-btn active px-5 py-2.5 rounded-full text-xs font-bold transition-all bg-brand-500 text-white shadow-lg shadow-brand-500/20">Tous les projets</button>
-                    <button onclick="filterProjects('web')" id="btn-web" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-gray-400 bg-darkCard border border-gray-800 hover:text-white hover:border-gray-700 transition-all">Développement Web & E-commerce</button>
-                    <button onclick="filterProjects('cloud')" id="btn-cloud" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-gray-400 bg-darkCard border border-gray-800 hover:text-white hover:border-gray-700 transition-all">Cloud & Automatisation</button>
-                    <button onclick="filterProjects('infra')" id="btn-infra" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-gray-400 bg-darkCard border border-gray-800 hover:text-white hover:border-gray-700 transition-all">Réseau & Infrastructure</button>
+                    <button onclick="filterProjects('web')" id="btn-web" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-slate-500 dark:text-gray-400 bg-slate-100 dark:bg-darkCard border border-slate-200 dark:border-gray-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-gray-700 transition-all">Développement Web & E-commerce</button>
+                    <button onclick="filterProjects('cloud')" id="btn-cloud" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-slate-500 dark:text-gray-400 bg-slate-100 dark:bg-darkCard border border-slate-200 dark:border-gray-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-gray-700 transition-all">Cloud & Automatisation</button>
+                    <button onclick="filterProjects('infra')" id="btn-infra" class="filter-btn px-5 py-2.5 rounded-full text-xs font-bold text-slate-500 dark:text-gray-400 bg-slate-100 dark:bg-darkCard border border-slate-200 dark:border-gray-800 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-gray-700 transition-all">Réseau & Infrastructure</button>
                 </div>
             </div>
 
@@ -335,10 +356,10 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-grid">
                 
                 <!-- PROJECT 1: MAPCOM Vitrine -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 1 -->
-                    <div class="h-44 bg-gradient-to-br from-brand-900/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80 relative">
-                        <svg class="w-full h-full text-brand-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-brand-100/40 to-slate-50 dark:from-brand-900/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80 relative">
+                        <svg class="w-full h-full text-brand-500 dark:text-brand-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="20" y="10" width="160" height="80" rx="6" fill="#1e293b" stroke="#0078d4" stroke-width="2"/>
                             <line x1="20" y1="25" x2="180" y2="25" stroke="#334155" stroke-width="1.5"/>
                             <circle cx="30" cy="17" r="3" fill="#ef4444"/>
@@ -347,27 +368,27 @@
                             <path d="M40 45H160M40 60H120" stroke="#0078d4" stroke-width="3" stroke-linecap="round"/>
                             <path d="M140 70L150 75L140 80V70Z" fill="#a78bfa"/>
                         </svg>
-                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-brand-400 bg-brand-500/10 px-2.5 py-1 rounded">En Ligne</span>
+                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-brand-600 dark:text-brand-400 bg-brand-500/10 px-2.5 py-1 rounded">En Ligne</span>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-brand-400 font-semibold uppercase tracking-wider">Web Showcase</span>
-                        <h3 class="text-lg font-bold text-white mt-1">MAPCOM TECHNOLOGIE</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Mise en production et optimisation du site vitrine institutionnel officiel de Mapcom Group.</p>
+                        <span class="text-xs text-brand-500 dark:text-brand-400 font-semibold uppercase tracking-wider">Web Showcase</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">MAPCOM TECHNOLOGIE</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Mise en production et optimisation du site vitrine institutionnel officiel de Mapcom Group.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">HTML5/CSS3</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">JavaScript</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">HTML5/CSS3</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">JavaScript</span>
                         </div>
-                        <button onclick="openModal(1)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(1)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 2: World Fitness -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 2 -->
-                    <div class="h-44 bg-gradient-to-br from-indigo-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80 relative">
-                        <svg class="w-full h-full text-indigo-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-indigo-100/40 to-slate-50 dark:from-indigo-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80 relative">
+                        <svg class="w-full h-full text-indigo-500 dark:text-indigo-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="15" y="10" width="170" height="80" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
                             <!-- Barbell Visual -->
                             <rect x="50" y="47" width="100" height="6" rx="3" fill="#6366f1"/>
@@ -379,27 +400,27 @@
                             <rect x="80" y="20" width="40" height="15" rx="3" fill="#4f46e5" fill-opacity="0.2" stroke="#6366f1" stroke-width="1"/>
                             <text x="86" y="30" fill="#a5b4fc" font-size="8" font-weight="bold">RESERVE</text>
                         </svg>
-                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded">Projet PFE</span>
+                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded">Projet PFE</span>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-indigo-400 font-semibold uppercase tracking-wider">Application Web</span>
-                        <h3 class="text-lg font-bold text-white mt-1">World Fitness</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Conception & développement d'une application de gestion de salle de sport avec système de réservation et paiements intégrés.</p>
+                        <span class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold uppercase tracking-wider">Application Web</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">World Fitness</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Conception & développement d'une application de gestion de salle de sport avec système de réservation et paiements intégrés.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Laravel</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">MySQL</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Laravel</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">MySQL</span>
                         </div>
-                        <button onclick="openModal(2)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(2)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 3: Transcription Audio-Texte -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 3 -->
-                    <div class="h-44 bg-gradient-to-br from-purple-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-purple-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-purple-100/40 to-slate-50 dark:from-purple-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-purple-500 dark:text-purple-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Spectrogram lines -->
                             <rect x="20" y="45" width="6" height="10" rx="3" fill="#c084fc"/>
                             <rect x="32" y="30" width="6" height="40" rx="3" fill="#a855f7"/>
@@ -416,24 +437,24 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-purple-400 font-semibold uppercase tracking-wider">Intelligence Artificielle</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Audio-Texte Converter</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Application web de transcription de fichiers audio en texte écrit (Speech-to-Text) pour gain de productivité.</p>
+                        <span class="text-xs text-purple-600 dark:text-purple-400 font-semibold uppercase tracking-wider">Intelligence Artificielle</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Audio-Texte Converter</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Application web de transcription de fichiers audio en texte écrit (Speech-to-Text) pour gain de productivité.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Python</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Speech Libraries</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Python</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Speech Libraries</span>
                         </div>
-                        <button onclick="openModal(3)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(3)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 4: Streaming Vidéo -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 4 -->
-                    <div class="h-44 bg-gradient-to-br from-rose-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-rose-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-rose-100/40 to-slate-50 dark:from-rose-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-rose-500 dark:text-rose-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="25" y="15" width="150" height="70" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="2"/>
                             <!-- Media play icon -->
                             <circle cx="100" cy="50" r="20" fill="#f43f5e" fill-opacity="0.2" stroke="#f43f5e" stroke-width="2"/>
@@ -445,24 +466,24 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-rose-400 font-semibold uppercase tracking-wider">Projet de Stage</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Plateforme Streaming Vidéo</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Application web de diffusion vidéo avec chargement progressif des médias et gestion de bibliothèque.</p>
+                        <span class="text-xs text-rose-600 dark:text-rose-400 font-semibold uppercase tracking-wider">Projet de Stage</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Plateforme Streaming Vidéo</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Application web de diffusion vidéo avec chargement progressif des médias et gestion de bibliothèque.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">JavaScript</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">HTML5 Video API</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">JavaScript</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">HTML5 Video API</span>
                         </div>
-                        <button onclick="openModal(4)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(4)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 5: JCONSULTING Vitrine -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 5 -->
-                    <div class="h-44 bg-gradient-to-br from-emerald-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-emerald-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-emerald-100/40 to-slate-50 dark:from-emerald-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-emerald-500 dark:text-emerald-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <rect x="20" y="15" width="160" height="70" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
                             <!-- Financial growth line -->
                             <path d="M40 65L70 50L100 55L130 35L160 25" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
@@ -473,24 +494,24 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Projet de Stage</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Vitrine JCONSULTING</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Site vitrine professionnel haut de gamme pour présenter les services d'un cabinet d'audit et de consulting.</p>
+                        <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">Projet de Stage</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Vitrine JCONSULTING</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Site vitrine professionnel haut de gamme pour présenter les services d'un cabinet d'audit et de consulting.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Bootstrap</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">PHP / JS</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Bootstrap</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">PHP / JS</span>
                         </div>
-                        <button onclick="openModal(5)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(5)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 6: Gramabusiness E-Commerce -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 6 -->
-                    <div class="h-44 bg-gradient-to-br from-amber-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80 relative">
-                        <svg class="w-full h-full text-amber-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-amber-100/40 to-slate-50 dark:from-amber-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80 relative">
+                        <svg class="w-full h-full text-amber-500 dark:text-amber-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Shopping cart -->
                             <circle cx="70" cy="75" r="6" fill="#f59e0b"/>
                             <circle cx="130" cy="75" r="6" fill="#f59e0b"/>
@@ -499,27 +520,27 @@
                             <rect x="85" y="15" width="30" height="25" rx="4" fill="#d97706" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1.5"/>
                             <line x1="100" y1="15" x2="100" y2="40" stroke="#f59e0b" stroke-width="1"/>
                         </svg>
-                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">E-commerce</span>
+                        <span class="absolute top-3 right-3 text-[10px] uppercase font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded">E-commerce</span>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Boutique en Ligne</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Grama Business</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Création d'une plateforme d'e-commerce complète avec gestion du catalogue de produits et processus de commande.</p>
+                        <span class="text-xs text-amber-600 dark:text-amber-400 font-semibold uppercase tracking-wider">Boutique en Ligne</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Grama Business</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Création d'une plateforme d'e-commerce complète avec gestion du catalogue de produits et processus de commande.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Web technologies</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">MySQL Database</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Web technologies</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">MySQL Database</span>
                         </div>
-                        <button onclick="openModal(6)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(6)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 7: LNB Gestion de Stock -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 7 -->
-                    <div class="h-44 bg-gradient-to-br from-cyan-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-cyan-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-cyan-100/40 to-slate-50 dark:from-cyan-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-cyan-500 dark:text-cyan-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Box / Palette Grid representing inventory -->
                             <rect x="30" y="55" width="30" height="30" rx="4" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="2"/>
                             <rect x="65" y="55" width="30" height="30" rx="4" fill="#06b6d4" fill-opacity="0.2" stroke="#06b6d4" stroke-width="2"/>
@@ -536,24 +557,24 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-cyan-400 font-semibold uppercase tracking-wider">Système d'Information</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Gestion de Stock LNB</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Conception d'une application interne de suivi d'approvisionnement et d'inventaire avec alertes de niveau critique.</p>
+                        <span class="text-xs text-cyan-600 dark:text-cyan-400 font-semibold uppercase tracking-wider">Système d'Information</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Gestion de Stock LNB</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Conception d'une application interne de suivi d'approvisionnement et d'inventaire avec alertes de niveau critique.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">PHP / Laravel</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Stock Control Logic</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">PHP / Laravel</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Stock Control Logic</span>
                         </div>
-                        <button onclick="openModal(7)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(7)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 8: PAC Server Installation -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="infra">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="infra">
                     <!-- SVG Visual 8 -->
-                    <div class="h-44 bg-gradient-to-br from-blue-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-blue-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-blue-100/40 to-slate-50 dark:from-blue-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-blue-500 dark:text-blue-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Server Rack visual -->
                             <rect x="40" y="10" width="120" height="80" rx="4" fill="#1e293b" stroke="#3b82f6" stroke-width="2"/>
                             <!-- Unit 1 -->
@@ -574,24 +595,24 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-blue-400 font-semibold uppercase tracking-wider">Réseau & Matériel</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Installation Serveurs Port Cotonou</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Montage physique, intégration réseau et câblage de serveurs en baie rack professionnelle pour le Port Autonome de Cotonou.</p>
+                        <span class="text-xs text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">Réseau & Matériel</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Installation Serveurs Port Cotonou</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Montage physique, intégration réseau et câblage de serveurs en baie rack professionnelle pour le Port Autonome de Cotonou.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Rack Integration</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Network Cabling</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Rack Integration</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Network Cabling</span>
                         </div>
-                        <button onclick="openModal(8)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(8)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 9: Flux Automatisation -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="cloud">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="cloud">
                     <!-- SVG Visual 9 -->
-                    <div class="h-44 bg-gradient-to-br from-violet-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-violet-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-violet-100/40 to-slate-50 dark:from-violet-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-violet-500 dark:text-violet-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Automation flows -->
                             <rect x="25" y="35" width="40" height="30" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#8b5cf6" stroke-width="2"/>
                             <rect x="135" y="35" width="40" height="30" rx="6" fill="#7c3aed" fill-opacity="0.2" stroke="#8b5cf6" stroke-width="2"/>
@@ -603,24 +624,24 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-violet-400 font-semibold uppercase tracking-wider">Automatisation</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Flux d'Entreprises Power Automate</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Création et synchronisation de tâches d'automatisation de flux administratifs et de traitement de données internes.</p>
+                        <span class="text-xs text-violet-600 dark:text-violet-400 font-semibold uppercase tracking-wider">Automatisation</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Flux d'Entreprises Power Automate</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Création et synchronisation de tâches d'automatisation de flux administratifs et de traitement de données internes.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Power Automate</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">SharePoint</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Power Automate</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">SharePoint</span>
                         </div>
-                        <button onclick="openModal(9)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(9)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 10: Portail Cabinet Notarial -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="cloud">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="cloud">
                     <!-- SVG Visual 10 -->
-                    <div class="h-44 bg-gradient-to-br from-indigo-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-indigo-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-indigo-100/40 to-slate-50 dark:from-indigo-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-indigo-500 dark:text-indigo-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Secured folder representing law documents -->
                             <path d="M30 25C30 22.2386 32.2386 20 35 20H70L85 35H165C167.761 35 170 37.2386 170 40V75C170 77.7614 167.761 80 165 80H35C32.2386 80 30 77.7614 30 75V25Z" fill="#1e293b" stroke="#6366f1" stroke-width="2"/>
                             <!-- Lock overlay -->
@@ -629,24 +650,24 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-indigo-400 font-semibold uppercase tracking-wider">Cloud & Sécurité</span>
-                        <h3 class="text-lg font-bold text-white mt-1">Portail de Dépôt Notarial</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Portail moderne de demande de services juridiques et de dépôt de documents sécurisés pour un cabinet notarial.</p>
+                        <span class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold uppercase tracking-wider">Cloud & Sécurité</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Portail de Dépôt Notarial</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Portail moderne de demande de services juridiques et de dépôt de documents sécurisés pour un cabinet notarial.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Azure Environment</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Microsoft Forms</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Azure Environment</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Microsoft Forms</span>
                         </div>
-                        <button onclick="openModal(10)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(10)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 11: ARCEP Gestion de Stock -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 11 -->
-                    <div class="h-44 bg-gradient-to-br from-emerald-950/60 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-emerald-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-emerald-100/40 to-slate-50 dark:from-emerald-950/60 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-emerald-500 dark:text-emerald-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Shield layout representing institution (ARCEP) -->
                             <path d="M100 15C120 15 155 25 155 45C155 70 115 85 100 88C85 85 45 70 45 45C45 25 80 15 100 15Z" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
                             <!-- Stock Bars within shield -->
@@ -656,43 +677,43 @@
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Collaboration</span>
-                        <h3 class="text-lg font-bold text-white mt-1">App de Stock - ARCEP Bénin</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Participation active à l'élaboration de la solution de gestion de stocks pour l'Autorité de Régulation (ARCEP).</p>
+                        <span class="text-xs text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">Collaboration</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">App de Stock - ARCEP Bénin</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Participation active à l'élaboration de la solution de gestion de stocks pour l'Autorité de Régulation (ARCEP).</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Enterprise App</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Inventory Architecture</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Enterprise App</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Inventory Architecture</span>
                         </div>
-                        <button onclick="openModal(11)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(11)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- PROJECT 12: DEV'S TEAM Portfolio -->
-                <div class="project-card bg-darkCard/40 border border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300" data-category="web">
+                <div class="project-card bg-slate-50 dark:bg-darkCard/40 border border-slate-200 dark:border-gray-800/80 rounded-2xl overflow-hidden hover:border-brand-500/40 hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md" data-category="web">
                     <!-- SVG Visual 12 -->
-                    <div class="h-44 bg-gradient-to-br from-brand-900/40 to-darkBg flex items-center justify-center p-6 border-b border-gray-800/80">
-                        <svg class="w-full h-full text-brand-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <div class="h-44 bg-gradient-to-br from-brand-100/40 to-slate-50 dark:from-brand-900/40 dark:to-darkBg flex items-center justify-center p-6 border-b border-slate-200 dark:border-gray-800/80">
+                        <svg class="w-full h-full text-brand-500 dark:text-brand-400" viewBox="0 0 200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <!-- Team nodes connection -->
                             <circle cx="50" cy="50" r="14" fill="#0078d4" fill-opacity="0.2" stroke="#0078d4" stroke-width="2"/>
-                            <text x="44" y="55" fill="#60a5fa" font-size="12" font-weight="bold">&lt;&gt;</text>
+                            <text x="44" y="55" fill="#0078d4" font-size="12" font-weight="bold">&lt;&gt;</text>
                             
                             <circle cx="150" cy="50" r="14" fill="#7c3aed" fill-opacity="0.2" stroke="#7c3aed" stroke-width="2"/>
-                            <text x="145" y="55" fill="#c084fc" font-size="12" font-weight="bold">JS</text>
+                            <text x="145" y="55" fill="#7c3aed" font-size="12" font-weight="bold">JS</text>
                             
                             <path d="M64 50H136" stroke="#0078d4" stroke-width="2" stroke-dasharray="4 4"/>
                         </svg>
                     </div>
                     <div class="p-6">
-                        <span class="text-xs text-brand-400 font-semibold uppercase tracking-wider">Agence & Vitrine</span>
-                        <h3 class="text-lg font-bold text-white mt-1">DEV'S TEAM Portfolio</h3>
-                        <p class="text-sm text-gray-400 mt-2 line-clamp-3">Site portfolio moderne et réactif développé pour valoriser les projets d'une équipe de développeurs passionnés.</p>
+                        <span class="text-xs text-brand-500 dark:text-brand-400 font-semibold uppercase tracking-wider">Agence & Vitrine</span>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-1">DEV'S TEAM Portfolio</h3>
+                        <p class="text-sm text-slate-500 dark:text-gray-400 mt-2 line-clamp-3">Site portfolio moderne et réactif développé pour valoriser les projets d'une équipe de développeurs passionnés.</p>
                         <div class="flex flex-wrap gap-2 mt-4">
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">React Framework</span>
-                            <span class="text-[10px] bg-gray-800/80 text-gray-300 px-2 py-1 rounded">Vercel Deployment</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">React Framework</span>
+                            <span class="text-[10px] bg-slate-200 dark:bg-gray-800/80 text-slate-700 dark:text-gray-300 px-2 py-1 rounded">Vercel Deployment</span>
                         </div>
-                        <button onclick="openModal(12)" class="w-full mt-5 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-xs font-semibold rounded-xl text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
+                        <button onclick="openModal(12)" class="w-full mt-5 py-2.5 bg-white dark:bg-darkCard hover:bg-slate-100 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-xs font-semibold rounded-xl text-brand-600 dark:text-brand-400 flex items-center justify-center gap-1.5 transition-colors">
                             En savoir plus <i data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -703,43 +724,43 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="py-24 border-t border-gray-900 bg-darkCard/20 no-print">
+    <section id="experience" class="py-24 border-t border-slate-200 dark:border-gray-900 bg-white dark:bg-darkCard/20 no-print transition-colors">
         <div class="container mx-auto px-6 max-w-5xl">
             <div class="text-center mb-16">
-                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Mon Parcours Chronologique</span>
-                <h2 class="text-3xl font-bold mt-2">Expériences & Éducation</h2>
+                <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest font-mono">Mon Parcours Chronologique</span>
+                <h2 class="text-3xl font-bold mt-2 text-slate-900 dark:text-white">Expériences & Éducation</h2>
             </div>
 
-            <div class="relative border-l-2 border-gray-800 ml-4 md:ml-32 space-y-12">
+            <div class="relative border-l-2 border-slate-200 dark:border-gray-800 ml-4 md:ml-32 space-y-12">
                 <!-- Node 1: Latest Update Point -->
                 <div class="relative pl-8 md:pl-12">
-                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-darkBg"></span>
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-brand-500 border-4 border-slate-50 dark:border-darkBg"></span>
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2">
-                        <span class="text-xs text-brand-400 font-bold font-mono">Juillet 2026 (Présent)</span>
-                        <span class="px-2.5 py-0.5 text-[10px] font-bold text-emerald-400 bg-emerald-500/10 rounded-full border border-emerald-500/20 self-start md:self-auto">Actif</span>
+                        <span class="text-xs text-brand-600 dark:text-brand-400 font-bold font-mono">Juillet 2026 (Présent)</span>
+                        <span class="px-2.5 py-0.5 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 rounded-full border border-emerald-500/20 self-start md:self-auto">Actif</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mt-2">Recherche d'opportunités & Projets Freelance</h3>
-                    <p class="text-sm text-gray-400 mt-1">Conception de portails d'automatisation et développement web pour des PME.</p>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2">Recherche d'opportunités & Projets Freelance</h3>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 mt-1">Conception de portails d'automatisation et développement web pour des PME.</p>
                 </div>
 
                 <!-- Node 2: Stage M.A. CONSULTING -->
                 <div class="relative pl-8 md:pl-12">
-                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-purple-500 border-4 border-darkBg"></span>
-                    <span class="text-xs text-purple-400 font-bold font-mono">Période d'intégration pratique</span>
-                    <h3 class="text-xl font-bold text-white mt-2">Stagiaire Développeur Web</h3>
-                    <h4 class="text-sm text-brand-400 font-semibold mt-1">M.A. CONSULTING | MAPCOM TECHNOLOGIE | 1020 Technologie</h4>
-                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-purple-500 border-4 border-slate-50 dark:border-darkBg"></span>
+                    <span class="text-xs text-purple-600 dark:text-purple-400 font-bold font-mono">Période d'intégration pratique</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2">Stagiaire Développeur Web</h3>
+                    <h4 class="text-sm text-brand-600 dark:text-brand-400 font-semibold mt-1">M.A. CONSULTING | MAPCOM TECHNOLOGIE | 1020 Technologie</h4>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 mt-2 leading-relaxed">
                         Conception d'applications de streaming vidéo de pointe, réalisation de sites vitrines de grande envergure (JCONSULTING, Mapcom Group) et participation active à l'élaboration de la stratégie logicielle d'entreprises.
                     </p>
                 </div>
 
                 <!-- Node 3: Academic Path -->
                 <div class="relative pl-8 md:pl-12">
-                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-blue-500 border-4 border-darkBg"></span>
-                    <span class="text-xs text-blue-400 font-bold font-mono">Promotion 2023 - 2024</span>
-                    <h3 class="text-xl font-bold text-white mt-2">Licence / Baccalauréat en Systèmes Informatiques</h3>
-                    <h4 class="text-sm text-brand-400 font-semibold mt-1">École Supérieure d'Enseignement Professionnel le Berger (Bénin)</h4>
-                    <p class="text-sm text-gray-400 mt-2 leading-relaxed">
+                    <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-blue-500 border-4 border-slate-50 dark:border-darkBg"></span>
+                    <span class="text-xs text-blue-600 dark:text-blue-400 font-bold font-mono">Promotion 2023 - 2024</span>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-2">Licence / Baccalauréat en Systèmes Informatiques</h3>
+                    <h4 class="text-sm text-brand-600 dark:text-brand-400 font-semibold mt-1">École Supérieure d'Enseignement Professionnel le Berger (Bénin)</h4>
+                    <p class="text-sm text-slate-600 dark:text-gray-400 mt-2 leading-relaxed">
                         Apprentissage structuré : Programmation Orientée Objet (POO), Architecture de bases de données, Réseaux LAN/WAN. <br>
                         <strong>Projet d'Études validé :</strong> Application web complète World Fitness pour réservation de séances sportives avec modules de paiement.
                     </p>
@@ -749,70 +770,70 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-24 border-t border-gray-900 bg-darkBg no-print">
+    <section id="contact" class="py-24 border-t border-slate-200 dark:border-gray-900 bg-slate-50 dark:bg-darkBg no-print transition-colors">
         <div class="container mx-auto px-6 max-w-5xl">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
                 <!-- Info block -->
                 <div class="lg:col-span-5">
-                    <span class="text-xs font-bold text-brand-400 uppercase tracking-widest font-mono">Entrons en relation</span>
-                    <h2 class="text-3xl font-extrabold text-white mt-2">Démarrons votre projet</h2>
-                    <p class="text-gray-400 mt-4 leading-relaxed">
+                    <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-widest font-mono">Entrons en relation</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2">Démarrons votre projet</h2>
+                    <p class="text-slate-600 dark:text-gray-400 mt-4 leading-relaxed">
                         Que ce soit pour automatiser vos tâches fastidieuses avec Power Automate, concevoir une plateforme web performante ou optimiser vos installations serveurs physiques.
                     </p>
 
                     <div class="mt-8 space-y-6">
                         <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-400">
+                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-600 dark:text-brand-400">
                                 <i data-lucide="mail" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <span class="text-xs text-gray-500">Adresse Email Directe</span>
-                                <p class="text-sm text-gray-200"><a href="mailto:djaffmanakel259451@gmail.com" class="hover:text-brand-400 transition-colors">djaffmanakel259451@gmail.com</a></p>
+                                <span class="text-xs text-slate-500">Adresse Email Directe</span>
+                                <p class="text-sm text-slate-800 dark:text-gray-200"><a href="mailto:djaffmanakel259451@gmail.com" class="hover:text-brand-500 transition-colors">djaffmanakel259451@gmail.com</a></p>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-400">
+                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-600 dark:text-brand-400">
                                 <i data-lucide="phone" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <span class="text-xs text-gray-500">Téléphone & WhatsApp</span>
-                                <p class="text-sm text-gray-200">+229 0190036274</p>
+                                <span class="text-xs text-slate-500">Téléphone & WhatsApp</span>
+                                <p class="text-sm text-slate-800 dark:text-gray-200">+229 0190036274</p>
                             </div>
                         </div>
 
                         <div class="flex items-center gap-4">
-                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-400">
+                            <div class="w-11 h-11 bg-brand-500/10 rounded-xl flex items-center justify-center text-brand-600 dark:text-brand-400">
                                 <i data-lucide="map-pin" class="w-5 h-5"></i>
                             </div>
                             <div>
-                                <span class="text-xs text-gray-500">Localisation principale</span>
-                                <p class="text-sm text-gray-200">Cotonou, Bénin (Disponible pour déplacements & remote)</p>
+                                <span class="text-xs text-slate-500">Localisation principale</span>
+                                <p class="text-sm text-slate-800 dark:text-gray-200">Cotonou, Bénin (Disponible pour déplacements & remote)</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Interactive Form -->
-                <div class="lg:col-span-7 bg-darkCard/30 border border-gray-800/80 p-8 rounded-2xl relative">
+                <div class="lg:col-span-7 bg-white dark:bg-darkCard/30 border border-slate-200 dark:border-gray-800/80 p-8 rounded-2xl relative shadow-sm">
                     <form id="contact-form" class="space-y-5" onsubmit="handleFormSubmit(event)">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre Nom</label>
-                                <input type="text" id="form-name" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
+                                <label class="block text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase mb-2">Votre Nom</label>
+                                <input type="text" id="form-name" required class="w-full px-4 py-3 bg-slate-50 dark:bg-darkCard border border-slate-200 dark:border-gray-800 rounded-xl text-sm text-slate-800 dark:text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre Email</label>
-                                <input type="email" id="form-email" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
+                                <label class="block text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase mb-2">Votre Email</label>
+                                <input type="email" id="form-email" required class="w-full px-4 py-3 bg-slate-50 dark:bg-darkCard border border-slate-200 dark:border-gray-800 rounded-xl text-sm text-slate-800 dark:text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Sujet de conversation</label>
-                            <input type="text" id="form-subject" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase mb-2">Sujet de conversation</label>
+                            <input type="text" id="form-subject" required class="w-full px-4 py-3 bg-slate-50 dark:bg-darkCard border border-slate-200 dark:border-gray-800 rounded-xl text-sm text-slate-800 dark:text-gray-200 focus:outline-none focus:border-brand-500 transition-colors">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-400 uppercase mb-2">Votre message</label>
-                            <textarea id="form-message" rows="4" required class="w-full px-4 py-3 bg-darkCard border border-gray-800 rounded-xl text-sm text-gray-200 focus:outline-none focus:border-brand-500 transition-colors" placeholder="Décrivez votre projet informatique ou d'automatisation..."></textarea>
+                            <label class="block text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase mb-2">Votre message</label>
+                            <textarea id="form-message" rows="4" required class="w-full px-4 py-3 bg-slate-50 dark:bg-darkCard border border-slate-200 dark:border-gray-800 rounded-xl text-sm text-slate-800 dark:text-gray-200 focus:outline-none focus:border-brand-500 transition-colors" placeholder="Décrivez votre projet informatique ou d'automatisation..."></textarea>
                         </div>
                         <button type="submit" class="w-full py-4 bg-brand-500 hover:bg-brand-600 text-white font-bold rounded-xl transition-all shadow-lg shadow-brand-500/20 flex items-center justify-center gap-2">
                             Envoyer ma demande <i data-lucide="send" class="w-4 h-4"></i>
@@ -820,13 +841,13 @@
                     </form>
                     
                     <!-- Form Toast feedback -->
-                    <div id="toast-message" class="hidden absolute inset-0 bg-darkCard/95 rounded-2xl flex flex-col items-center justify-center text-center p-6 transition-all duration-300">
-                        <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mb-4">
+                    <div id="toast-message" class="hidden absolute inset-0 bg-white dark:bg-darkCard/95 rounded-2xl flex flex-col items-center justify-center text-center p-6 transition-all duration-300">
+                        <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 dark:text-emerald-400 rounded-full flex items-center justify-center mb-4">
                             <i data-lucide="check-circle-2" class="w-8 h-8"></i>
                         </div>
-                        <h3 class="text-xl font-bold text-white">Message envoyé avec succès !</h3>
-                        <p class="text-gray-400 text-sm mt-2 max-w-sm">Merci pour votre intérêt. Jean-Claude Aimé Manakel vous recontactera sous 24 à 48 heures.</p>
-                        <button onclick="resetContactForm()" class="mt-6 px-4 py-2 bg-gray-800 hover:bg-gray-700 text-xs text-white rounded-lg transition-colors">Renvoyer un autre message</button>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white">Message envoyé avec succès !</h3>
+                        <p class="text-slate-500 dark:text-gray-400 text-sm mt-2 max-w-sm">Merci pour votre intérêt. Jean-Claude Aimé Manakel vous recontactera sous 24 à 48 heures.</p>
+                        <button onclick="resetContactForm()" class="mt-6 px-4 py-2 bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 dark:hover:bg-gray-700 text-xs text-slate-800 dark:text-white rounded-lg transition-colors border border-slate-200 dark:border-gray-700">Renvoyer un autre message</button>
                     </div>
                 </div>
             </div>
@@ -834,15 +855,15 @@
     </section>
 
     <!-- Project Detail Modal Backdrop -->
-    <div id="project-modal" class="fixed inset-0 bg-darkBg/95 backdrop-blur-sm z-50 flex items-center justify-center p-4 md:p-6 hidden no-print">
-        <div class="bg-darkCard border border-gray-800 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col">
+    <div id="project-modal" class="fixed inset-0 bg-slate-900/60 dark:bg-darkBg/95 backdrop-blur-sm z-50 flex items-center justify-center p-4 md:p-6 hidden no-print transition-all">
+        <div class="bg-white dark:bg-darkCard border border-slate-200 dark:border-gray-800 w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl relative max-h-[90vh] flex flex-col transition-colors">
             <!-- Modal Header -->
-            <div class="p-6 border-b border-gray-800 flex justify-between items-start">
+            <div class="p-6 border-b border-slate-200 dark:border-gray-800 flex justify-between items-start">
                 <div>
-                    <span id="modal-category" class="text-xs font-semibold text-brand-400 uppercase tracking-widest">Catégorie</span>
-                    <h3 id="modal-title" class="text-2xl font-bold text-white mt-1">Titre du Projet</h3>
+                    <span id="modal-category" class="text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-widest">Catégorie</span>
+                    <h3 id="modal-title" class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Titre du Projet</h3>
                 </div>
-                <button onclick="closeModal()" class="p-1 text-gray-400 hover:text-white hover:bg-gray-800 rounded-lg transition-all">
+                <button onclick="closeModal()" class="p-1 text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-gray-800 rounded-lg transition-all">
                     <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
             </div>
@@ -850,19 +871,19 @@
             <!-- Modal Content (Scrollable) -->
             <div class="p-6 space-y-6 overflow-y-auto" id="modal-body-container">
                 <div>
-                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Contexte du Projet & Mission</h4>
-                    <p id="modal-desc" class="text-gray-300 text-sm leading-relaxed">Description longue du projet...</p>
+                    <h4 class="text-xs font-bold text-slate-500 dark:text-gray-400 uppercase tracking-wider mb-2">Contexte du Projet & Mission</h4>
+                    <p id="modal-desc" class="text-slate-600 dark:text-gray-300 text-sm leading-relaxed">Description longue du projet...</p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-gray-800">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-200 dark:border-gray-800">
                     <div>
-                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Technologies mises en œuvre</h4>
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-gray-400 uppercase tracking-wider mb-2">Technologies mises en œuvre</h4>
                         <div id="modal-tags" class="flex flex-wrap gap-2">
                             <!-- Populated on open -->
                         </div>
                     </div>
                     <div>
-                        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Statut ou Liens directs</h4>
+                        <h4 class="text-xs font-bold text-slate-500 dark:text-gray-400 uppercase tracking-wider mb-2">Statut ou Liens directs</h4>
                         <div id="modal-links" class="flex flex-col gap-2.5">
                             <!-- Populated on open -->
                         </div>
@@ -928,14 +949,64 @@
     </div>
 
     <!-- Footer Section -->
-    <footer class="py-12 border-t border-gray-900 bg-darkBg text-center text-sm text-gray-500 no-print">
-        <p class="font-semibold text-gray-400 mb-2">Jean-Claude Aimé Manakel HOUESSOU</p>
+    <footer class="py-12 border-t border-slate-200 dark:border-gray-900 bg-slate-100 dark:bg-darkBg text-center text-sm text-slate-500 dark:text-gray-500 no-print transition-colors">
+        <p class="font-semibold text-slate-700 dark:text-gray-400 mb-2">Jean-Claude Aimé Manakel HOUESSOU</p>
         <p>&copy; 2026. Fièrement construit à Cotonou, Bénin. Tous droits réservés.</p>
-        <p class="text-xs text-gray-600 mt-2">Dernière mise à jour du portfolio : Juillet 2026</p>
+        <p class="text-xs text-slate-400 dark:text-gray-600 mt-2">Dernière mise à jour du portfolio : Juillet 2026</p>
     </footer>
 
     <!-- Dynamic JS Logic -->
     <script>
+        // Theme Switcher Logic
+        function initTheme() {
+            // Check localStorage or default to 'dark'
+            if (localStorage.theme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+            updateThemeIcons();
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                html.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+            updateThemeIcons();
+        }
+
+        function updateThemeIcons() {
+            const isDark = document.documentElement.classList.contains('dark');
+            
+            // Desktop icons
+            const sunIcon = document.getElementById('theme-toggle-sun');
+            const moonIcon = document.getElementById('theme-toggle-moon');
+            
+            // Mobile icons
+            const sunIconMob = document.getElementById('theme-toggle-sun-mob');
+            const moonIconMob = document.getElementById('theme-toggle-moon-mob');
+
+            if (isDark) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                sunIconMob.classList.remove('hidden');
+                moonIconMob.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                sunIconMob.classList.add('hidden');
+                moonIconMob.classList.remove('hidden');
+            }
+        }
+
+        // Run theme setup
+        initTheme();
+
         // Init Lucide Icons
         lucide.createIcons();
 
@@ -963,12 +1034,12 @@
             // Reset active button class
             buttons.forEach(btn => {
                 btn.classList.remove('bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/20');
-                btn.classList.add('text-gray-400', 'bg-darkCard', 'border', 'border-gray-800');
+                btn.classList.add('text-slate-500', 'dark:text-gray-400', 'bg-slate-100', 'dark:bg-darkCard', 'border', 'border-slate-200', 'dark:border-gray-800');
             });
 
             // Set active button styles
             const activeBtn = document.getElementById(`btn-${category}`);
-            activeBtn.classList.remove('text-gray-400', 'bg-darkCard', 'border', 'border-gray-800');
+            activeBtn.classList.remove('text-slate-500', 'dark:text-gray-400', 'bg-slate-100', 'dark:bg-darkCard', 'border', 'border-slate-200', 'dark:border-gray-800');
             activeBtn.classList.add('bg-brand-500', 'text-white', 'shadow-lg', 'shadow-brand-500/20');
 
             // Toggle card visibility
@@ -1025,9 +1096,9 @@
                 category: "Projet de Stage",
                 desc: "Développement complet du site vitrine institutionnel de JCONSULTING. L'accent a été mis sur la sobriété graphique, le sérieux professionnel d'un cabinet d'audit juridique et financier, et un temps de chargement ultra-rapide inférieur à 1 seconde.",
                 tags: ["Bootstrap CSS", "Vanilla JavaScript", "PHP Core", "Fast Rendering"],
-                // links: [
-                //     { label: "Demander une démo", url: "mailto:djaffmanakel259451@gmail.com", target: "_self", primary: true }
-                // ]
+                links: [
+                    { label: "Demander une démo", url: "mailto:djaffmanakel259451@gmail.com", target: "_self", primary: true }
+                ]
             },
             6: {
                 title: "Grama Business",
@@ -1052,9 +1123,9 @@
                 category: "Réseau, Systèmes & Infrastructure",
                 desc: "Mission technique d'infrastructure de grande envergure réalisée au Port Autonome de Cotonou. J'ai configuré physiquement, assemblé et raccordé les serveurs de données en rack dans les armoires informatiques sécurisées. Configuration des adresses IP d'administration de la baie.",
                 tags: ["Rack Servers Installation", "IP Routing", "Enterprise Infrastructure Network", "Cabling CAT6"],
-                // links: [
-                //     { label: "Fiche Technique / Contact", url: "#contact", target: "_self", primary: true }
-                // ]
+                links: [
+                    { label: "Fiche Technique / Contact", url: "#contact", target: "_self", primary: true }
+                ]
             },
             9: {
                 title: "Automatisation de Flux Métiers",
@@ -1080,7 +1151,7 @@
                 desc: "Participation conjointe à l'écriture de la structure logique de la base de données et de l'interface d'administration de la solution de suivi matériel interne pour l'Autorité de Régulation des Communications Électroniques et de la Poste (ARCEP) du Bénin.",
                 tags: ["SQL Architecture", "Laravel", "Institutional App Customizations", "Data Sanitization"],
                 links: [
-                    { label: "Demander une automatisation", url: "#contact", target: "_self", primary: true }
+                    { label: "Demander une présentation", url: "#contact", target: "_self", primary: true }
                 ]
             },
             12: {
@@ -1108,7 +1179,7 @@
             tagsContainer.innerHTML = '';
             data.tags.forEach(tag => {
                 const tagEl = document.createElement('span');
-                tagEl.className = 'text-xs bg-gray-800 text-gray-300 px-3 py-1.5 rounded-lg border border-gray-700';
+                tagEl.className = 'text-xs bg-slate-100 dark:bg-gray-800 text-slate-700 dark:text-gray-300 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-gray-700';
                 tagEl.innerText = tag;
                 tagsContainer.appendChild(tagEl);
             });
@@ -1122,7 +1193,7 @@
                 if (link.target) linkEl.target = link.target;
                 linkEl.className = link.primary 
                     ? 'px-4 py-2.5 bg-brand-500 hover:bg-brand-600 text-center text-xs text-white font-bold rounded-xl transition-all shadow-md shadow-brand-500/20'
-                    : 'px-4 py-2.5 bg-darkCard hover:bg-gray-800 border border-gray-800 text-center text-xs text-brand-400 font-bold rounded-xl transition-all';
+                    : 'px-4 py-2.5 bg-slate-100 dark:bg-darkCard hover:bg-slate-200 dark:hover:bg-gray-800 border border-slate-200 dark:border-gray-800 text-center text-xs text-brand-600 dark:text-brand-400 font-bold rounded-xl transition-all';
                 linkEl.innerText = link.label;
                 linksContainer.appendChild(linkEl);
             });
